@@ -8,6 +8,7 @@ export const metadata = {
   title: "Pricing — Clavo AI",
   description:
     "Simple, transparent pricing for GCC hiring teams. Starting at $499/month. No hidden fees.",
+  alternates: { canonical: "/pricing" },
 };
 
 // ─── "Included in every plan" items ──────────────────────────────────────────

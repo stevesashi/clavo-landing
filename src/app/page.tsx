@@ -1,4 +1,6 @@
 import React from "react";
+import JsonLd from "@/components/seo/JsonLd";
+import { softwareApplicationSchema } from "@/lib/structured-data";
 import ResponsiveHeroBanner from "@/components/ui/ResponsiveHeroBanner";
 import ScrollSection from "@/components/ScrollSection";
 import FeaturesSection from "@/components/FeaturesSection";
@@ -46,11 +48,13 @@ export const metadata = {
   },
   description:
     "Clavo AI helps hiring teams screen CVs, run AI interviews, generate 360 candidate reports, and make faster, smarter hiring decisions across GCC and Asia.",
+  alternates: { canonical: "/" },
 };
 
 export default function Home() {
   return (
     <main style={{ margin: 0, padding: 0, background: "#030608" }}>
+      <JsonLd data={softwareApplicationSchema} />
       {/* ── Hero Banner — handles its own bottom fade internally ─────────── */}
       <ResponsiveHeroBanner
         logoUrl="/clavo-logo-transparent.png"

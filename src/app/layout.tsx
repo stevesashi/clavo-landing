@@ -5,6 +5,8 @@ import "./globals.css";
 import ConditionalNavbar from "@/components/layout/ConditionalNavbar";
 import IntroWrapper from "@/components/IntroWrapper";
 import SmoothScroll from "@/components/SmoothScroll";
+import JsonLd from "@/components/seo/JsonLd";
+import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -79,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <JsonLd data={[organizationSchema, websiteSchema]} />
         <SmoothScroll />
         <ConditionalNavbar />
         <IntroWrapper>{children}</IntroWrapper>
