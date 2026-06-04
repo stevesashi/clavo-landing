@@ -3,21 +3,20 @@ import { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 
 const features = [
-  { name: "AI CV Screening", clavo: true, hirevue: true, eightfold: true, paradox: "limited", workable: true, manatal: true },
-  { name: "AI Video Interviews 24/7", clavo: true, hirevue: true, eightfold: false, paradox: false, workable: false, manatal: false },
-  { name: "360° Behavioral Reports", clavo: true, hirevue: "limited", eightfold: "limited", paradox: false, workable: false, manatal: false },
-  { name: "Nationalization Compliance Tracking", clavo: true, hirevue: false, eightfold: false, paradox: false, workable: false, manatal: false },
-  { name: "Penalty Calculator (Nafis/Qiwa)", clavo: true, hirevue: false, eightfold: false, paradox: false, workable: false, manatal: false },
-  { name: "Government Report Auto-Export", clavo: true, hirevue: false, eightfold: false, paradox: false, workable: false, manatal: false },
-  { name: "Live AI Recruiter Co-Pilot", clavo: true, hirevue: false, eightfold: false, paradox: "limited", workable: false, manatal: false },
-  { name: "Smart Note Taking + Insights", clavo: true, hirevue: "limited", eightfold: false, paradox: false, workable: false, manatal: false },
-  { name: "GCC Talent Market Mapping", clavo: true, hirevue: false, eightfold: "limited", paradox: false, workable: false, manatal: "limited" },
-  { name: "WhatsApp Candidate Integration", clavo: true, hirevue: false, eightfold: false, paradox: true, workable: "limited", manatal: true },
-  { name: "Built for GCC Region", clavo: true, hirevue: false, eightfold: false, paradox: false, workable: "limited", manatal: "limited" },
-  { name: "Annual Pricing (5 seats)", clavo: "$14K", hirevue: "$35K+", eightfold: "$50K+", paradox: "$30K+", workable: "$5-6K", manatal: "$2.1K" },
-  { name: "Tools Needed to Match Clavo", clavo: "1", hirevue: "3+", eightfold: "3+", paradox: "3+", workable: "4+", manatal: "4+" },
-  { name: "Stops AED 108K/yr Penalty Risk", clavo: true, hirevue: false, eightfold: false, paradox: false, workable: false, manatal: false },
-  { name: "True Cost of Ownership*", clavo: "$14K", hirevue: "$50K+", eightfold: "$70K+", paradox: "$45K+", workable: "$30K+ + penalty risk", manatal: "$25K+ + penalty risk" },
+  { name: "AI CV Screening",                    clavo: true,             ovi: true,       evalufy: "limited",    hirevue: true,               eightfold: true,      workable: true },
+  { name: "AI Video / Voice Interviews",         clavo: true,             ovi: true,       evalufy: true,         hirevue: true,               eightfold: "limited", workable: "limited" },
+  { name: "360° Candidate Reports",              clavo: true,             ovi: "limited",  evalufy: true,         hirevue: "limited",          eightfold: "limited", workable: "limited" },
+  { name: "Recruiter Co-Pilot Workflow",         clavo: true,             ovi: "limited",  evalufy: false,        hirevue: false,              eightfold: true,      workable: "limited" },
+  { name: "ATS / Pipeline Workflow",             clavo: true,             ovi: "limited",  evalufy: "limited",    hirevue: "limited",          eightfold: true,      workable: true },
+  { name: "GCC / Arabic Localization",           clavo: true,             ovi: true,       evalufy: true,         hirevue: "limited",          eightfold: "limited", workable: "limited" },
+  { name: "WhatsApp Candidate Workflows",        clavo: true,             ovi: "limited",  evalufy: false,        hirevue: false,              eightfold: false,     workable: "limited" },
+  { name: "Nationalization Compliance Tracking", clavo: true,             ovi: false,      evalufy: false,        hirevue: false,              eightfold: false,     workable: false },
+  { name: "Nafis / Qiwa / LMRA Inputs",         clavo: true,             ovi: false,      evalufy: false,        hirevue: false,              eightfold: false,     workable: false },
+  { name: "Penalty / Gap Calculator",            clavo: true,             ovi: false,      evalufy: false,        hirevue: false,              eightfold: false,     workable: false },
+  { name: "Government-Ready Report Export",      clavo: true,             ovi: false,      evalufy: false,        hirevue: false,              eightfold: false,     workable: false },
+  { name: "Multi-Country GCC Dashboard",         clavo: true,             ovi: false,      evalufy: false,        hirevue: false,              eightfold: "limited", workable: false },
+  { name: "Pricing",                             clavo: "$12K/year",      ovi: "$5.4K/year",           evalufy: "Custom",         hirevue: "$35K/year",                eightfold: "$50K/year",               workable: "$8.6K/year" },
+  { name: "Best Fit",                            clavo: "Small–mid GCC hiring teams", ovi: "Lean AI screening teams", evalufy: "Assessments + video", hirevue: "Large enterprise", eightfold: "Global enterprise talent", workable: "General ATS / HR platform" },
 ];
 
 const Cell = ({ value }: { value: boolean | string | number }) => {
@@ -155,10 +154,10 @@ export default function CompetitorTable() {
             Why Clavo
           </div>
           <h2 style={{ fontSize: "clamp(32px,4vw,52px)", fontWeight: 700, color: "#fff", lineHeight: 1.1, marginBottom: 16 }}>
-            Built <span style={{ color: "#c4b5fd" }}>Different.</span> Built for the <span style={{ color: "#f0a500" }}>GCC.</span>
+            Built where <span style={{ color: "#c4b5fd" }}>global hiring AI</span> stops.
           </h2>
           <p style={{ fontSize: 17, color: "rgba(255,255,255,0.55)", maxWidth: 720, margin: "0 auto", lineHeight: 1.7 }}>
-            Compare Clavo against the global giants and the GCC&apos;s top recruitment platforms.
+            Enterprise hiring AI was built for global giants. Clavo AI is built for lean GCC teams that need AI hiring, nationalization tracking, and compliance-ready reporting without enterprise complexity.
           </p>
         </div>
 
@@ -192,11 +191,11 @@ export default function CompetitorTable() {
                   <th className="comp-clavo-col" style={{ padding: "18px 12px", textAlign: "center", fontSize: 13, fontWeight: 800, color: "#f0a500", letterSpacing: 0.5, background: "rgba(240,165,0,0.08)", width: "11%" }}>
                     Clavo AI
                   </th>
+                  <th style={{ padding: "18px 12px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.45)", width: "11%" }}>OVI</th>
+                  <th style={{ padding: "18px 12px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.45)", width: "11%" }}>Evalufy</th>
                   <th style={{ padding: "18px 12px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.45)", width: "11%" }}>HireVue</th>
                   <th style={{ padding: "18px 12px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.45)", width: "11%" }}>Eightfold AI</th>
-                  <th style={{ padding: "18px 12px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.45)", width: "11%" }}>Paradox</th>
                   <th style={{ padding: "18px 12px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.45)", width: "11%" }}>Workable</th>
-                  <th style={{ padding: "18px 12px", textAlign: "center", fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.45)", width: "11%" }}>Manatal</th>
                 </tr>
               </thead>
               <tbody>
@@ -211,11 +210,11 @@ export default function CompetitorTable() {
                     <td className="comp-clavo-col" style={{ padding: "15px 12px", textAlign: "center", background: "rgba(240,165,0,0.03)" }}>
                       <Cell value={f.clavo} />
                     </td>
+                    <td style={{ padding: "15px 12px", textAlign: "center" }}><Cell value={f.ovi} /></td>
+                    <td style={{ padding: "15px 12px", textAlign: "center" }}><Cell value={f.evalufy} /></td>
                     <td style={{ padding: "15px 12px", textAlign: "center" }}><Cell value={f.hirevue} /></td>
                     <td style={{ padding: "15px 12px", textAlign: "center" }}><Cell value={f.eightfold} /></td>
-                    <td style={{ padding: "15px 12px", textAlign: "center" }}><Cell value={f.paradox} /></td>
                     <td style={{ padding: "15px 12px", textAlign: "center" }}><Cell value={f.workable} /></td>
-                    <td style={{ padding: "15px 12px", textAlign: "center" }}><Cell value={f.manatal} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -230,12 +229,16 @@ export default function CompetitorTable() {
         </motion.div>
 
         <div style={{ textAlign: "center", marginTop: 32, fontSize: 13, color: "rgba(255,255,255,0.35)" }}>
-          Other tools track your compliance gap.{" "}
-          <span style={{ color: "#f0a500", fontWeight: 600 }}>Clavo closes it.</span>
+          Most platforms help you screen candidates.{" "}
+          <span style={{ color: "#f0a500", fontWeight: 600 }}>Clavo helps you hire, prove compliance, and reduce nationalization risk — in one workflow.</span>
         </div>
 
-        <div style={{ textAlign: "center", marginTop: 16, fontSize: 12, color: "rgba(255,255,255,0.45)", maxWidth: 900, margin: "20px auto 0", lineHeight: 1.7 }}>
-          *True Cost of Ownership = base platform + tools needed to fill feature gaps (separate ATS, video interviewer, compliance tracker, reporting tool) + average annual penalty risk for non-compliant GCC companies (AED 108,000 / ~$29,400). Manatal and Workable look cheaper but require 4+ separate tools to match Clavo&apos;s coverage.
+        <div style={{ textAlign: "center", fontSize: 12, color: "rgba(255,255,255,0.35)", maxWidth: 900, margin: "16px auto 0", lineHeight: 1.7 }}>
+          Regional enterprise ATS platforms such as Talentera/Bayt.com are strong options for large organizations seeking full ATS infrastructure. Clavo focuses on fast-moving GCC teams that need AI hiring intelligence and nationalization compliance in one lightweight workflow.
+        </div>
+
+        <div style={{ textAlign: "center", fontSize: 12, color: "rgba(255,255,255,0.25)", maxWidth: 900, margin: "10px auto 0", lineHeight: 1.7 }}>
+          Pricing shown is based on publicly available or reported pricing where available. Actual pricing may vary by plan, region, seats, and contract scope.
         </div>
 
         <div style={{ marginTop: 32, padding: 24, background: "rgba(167,139,250,0.06)", border: "1px solid rgba(167,139,250,0.2)", borderRadius: 16, textAlign: "center", maxWidth: 900, margin: "32px auto 0" }}>
@@ -243,8 +246,7 @@ export default function CompetitorTable() {
             Bottom Line
           </div>
           <div style={{ fontSize: 17, color: "rgba(255,255,255,0.85)", lineHeight: 1.6 }}>
-            The cheapest tool isn&apos;t the one with the lowest sticker price.
-            It&apos;s the one that replaces 4 tools, prevents AED 108K in penalties, and ships in one platform.
+            Most platforms help you screen candidates. Clavo helps you hire, prove compliance, and reduce nationalization risk — in one workflow.
           </div>
         </div>
       </div>

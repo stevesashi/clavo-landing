@@ -3,7 +3,7 @@
 import Link from "next/link";
 import BeachScrollBackground from "@/components/cinematic/BeachScrollBackground";
 
-const LAST_UPDATED = "April 18, 2026";
+const LAST_UPDATED = "May 10, 2026";
 
 const SECTIONS = [
   {
@@ -11,7 +11,10 @@ const SECTIONS = [
     title: "1. Acceptance of Terms",
     content: [
       {
-        body: "By accessing or using Clavo AI (the \"Service\"), you confirm that you have read, understood, and agree to be bound by these Terms of Service (\"Terms\"). If you are using the Service on behalf of a company or organisation, you represent that you have the authority to bind that entity to these Terms.",
+        body: "By accessing or using Clavo AI (the \"Service\"), you confirm that you have read, understood, and agree to be bound by these Terms of Service (\"Terms\"). These Terms apply to the Clavo AI website, demo and early access forms, the Clavo AI SaaS platform, and all related AI hiring, interview, reporting, and compliance workflow features.",
+      },
+      {
+        body: "If you are using the Service on behalf of a company or organisation, you represent that you have the authority to bind that entity to these Terms. In that case, \"you\" and \"your\" refer to that entity.",
       },
       {
         body: "If you do not agree to these Terms, you must not access or use the Service.",
@@ -19,134 +22,237 @@ const SECTIONS = [
     ],
   },
   {
-    id: "use-of-service",
-    title: "2. Use of Service",
+    id: "accounts",
+    title: "2. Accounts & Authorised Access",
+    content: [
+      {
+        body: "To access the platform, you must create an account and provide accurate, current, and complete information. You are responsible for keeping your account details up to date.",
+      },
+      {
+        body: "You are responsible for maintaining the confidentiality of your login credentials and for all activity that occurs under your account. You must notify us immediately at support@clavo-ai.com if you suspect any unauthorised access.",
+      },
+      {
+        body: "You may only access workspaces, data, and features that you are authorised to access. Companies and workspace administrators are responsible for the users they invite, the permissions they grant, and the actions taken by those users within their workspace.",
+      },
+      {
+        body: "We reserve the right to suspend or terminate accounts that provide false information, violate these Terms, or pose a security risk.",
+      },
+    ],
+  },
+  {
+    id: "acceptable-use",
+    title: "3. Acceptable Use",
     content: [
       {
         subtitle: "Permitted use",
-        body: "Clavo AI is designed for businesses and hiring teams to assist with recruitment workflows. You may use the Service only for lawful purposes and in accordance with these Terms.",
+        body: "Clavo AI is designed for employers, HR teams, and recruitment professionals to assist with hiring workflows. You may use the Service only for lawful recruitment purposes and in accordance with these Terms.",
       },
       {
         subtitle: "Prohibited conduct",
         body: "You agree not to:",
         list: [
-          "Use the Service to engage in any unlawful, harmful, or discriminatory hiring practices",
-          "Attempt to reverse-engineer, copy, or resell any part of the platform or its AI models",
-          "Input or process data that infringes third-party intellectual property or privacy rights",
+          "Use the Service to engage in unlawful, harmful, or discriminatory hiring practices",
+          "Upload or process data you do not have authority or lawful basis to use",
+          "Use the platform to make employment decisions that violate applicable employment or anti-discrimination laws",
+          "Attempt to reverse-engineer, decompile, copy, or resell any part of the platform or its AI models",
           "Use automated scripts, bots, or scrapers to extract data from the Service",
-          "Interfere with or disrupt the integrity or performance of the platform or its infrastructure",
+          "Interfere with, attack, or overload the platform or its infrastructure",
+          "Upload malware, harmful code, or content designed to damage or disrupt the Service",
+          "Attempt to bypass security controls, access controls, or permission systems",
           "Share access credentials or allow unauthorised parties to access your account",
         ],
       },
+    ],
+  },
+  {
+    id: "employer-responsibilities",
+    title: "4. Employer Responsibilities",
+    content: [
       {
-        subtitle: "Responsible AI use",
-        body: "Clavo AI provides AI-assisted insights and recommendations to support your hiring process. You are solely responsible for how you interpret and act on those outputs. The Service is a decision-support tool — not a substitute for informed human judgement.",
+        body: "Employers and recruiters using Clavo AI are responsible for the data they upload and process through the platform. You must have a lawful basis, appropriate permissions, and any required candidate notices or consents before uploading candidate data, CVs, or other personal information.",
+      },
+      {
+        body: "You are solely responsible for all hiring decisions made using Clavo AI. The platform provides tools and AI-assisted insights to support your process — it does not make hiring decisions on your behalf and does not replace legal, HR, or compliance advice.",
+      },
+      {
+        body: "Nationalization and compliance reports generated by Clavo AI are decision-support tools intended to assist your internal planning. They are not official government determinations, certified compliance assessments, or legal opinions, and should not be treated as such.",
       },
     ],
   },
   {
-    id: "accounts",
-    title: "3. Accounts",
+    id: "ai-outputs",
+    title: "5. AI Outputs",
     content: [
       {
-        body: "To access the Service, you must create an account and provide accurate, current, and complete information. You are responsible for maintaining the confidentiality of your login credentials and for all activity that occurs under your account.",
+        body: "Clavo AI uses artificial intelligence to generate outputs including candidate summaries, rankings, screening results, interview notes, hiring reports, and compliance insights. These outputs are designed to assist — not replace — informed human decision-making.",
       },
       {
-        body: "You must notify us immediately at support@clavoai.com if you suspect any unauthorised access to your account. Clavo AI will not be liable for any loss or damage arising from your failure to maintain adequate account security.",
+        body: "AI outputs may be incomplete, reflect limitations of available data, or require human review before acting on them. You are responsible for reviewing AI outputs and applying your own judgement before making decisions based on them.",
       },
       {
-        body: "We reserve the right to suspend or terminate accounts that provide false information or violate these Terms.",
-      },
-    ],
-  },
-  {
-    id: "availability",
-    title: "4. Service Availability",
-    content: [
-      {
-        body: "We strive to keep Clavo AI available at all times, but we do not guarantee uninterrupted access. The Service may be temporarily unavailable due to scheduled maintenance, technical issues, or circumstances beyond our control.",
-      },
-      {
-        subtitle: "Feature changes",
-        body: "We continuously improve the platform. We reserve the right to add, modify, or remove features at any time. Where changes are significant, we will provide reasonable advance notice to active subscribers. Continued use of the Service after such changes constitutes acceptance.",
-      },
-    ],
-  },
-  {
-    id: "payments",
-    title: "5. Payments & Subscriptions",
-    content: [
-      {
-        body: "Clavo AI is offered on a subscription basis. Pricing, billing cycles, and plan details are outlined at the time of purchase and on our Pricing page. All fees are quoted in USD unless otherwise stated.",
-      },
-      {
-        subtitle: "Billing",
-        body: "By subscribing, you authorise us to charge your designated payment method on a recurring basis in accordance with your chosen plan. Subscriptions automatically renew unless cancelled before the renewal date.",
-      },
-      {
-        subtitle: "Refunds",
-        body: "We do not offer refunds for unused portions of a billing period, except where required by applicable law. If you believe you have been charged in error, please contact us within 14 days at billing@clavoai.com.",
-      },
-      {
-        subtitle: "Founder pricing",
-        body: "Any promotional or founder-tier pricing is locked for the duration specified at signup and is non-transferable. Clavo AI reserves the right to discontinue promotional pricing for new sign-ups at any time.",
-      },
-    ],
-  },
-  {
-    id: "liability",
-    title: "6. Limitation of Liability",
-    content: [
-      {
-        body: "To the fullest extent permitted by applicable law, Clavo AI and its directors, employees, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the Service.",
-      },
-      {
-        subtitle: "Hiring decisions",
-        body: "Clavo AI provides tools and insights to support recruitment — it does not make hiring decisions on your behalf. You retain full responsibility for all employment decisions, including candidate selection, rejection, offers, and compliance with applicable employment and anti-discrimination laws. Clavo AI expressly disclaims any liability for outcomes resulting from hiring decisions made by users of the platform.",
-      },
-      {
-        subtitle: "Cap on liability",
-        body: "In any case, our total aggregate liability to you for any claims arising under these Terms shall not exceed the amount you paid to Clavo AI in the three (3) months preceding the event giving rise to the claim.",
+        body: "Final hiring decisions must remain with the employer or recruiter. Do not use AI outputs as the sole basis for employment decisions where doing so is prohibited by applicable law, regulation, or your organisation's internal policy.",
       },
     ],
   },
   {
     id: "data-privacy",
-    title: "7. Data & Privacy",
+    title: "6. Candidate Data & Privacy",
     content: [
       {
-        body: "Your use of the Service is also governed by our Privacy Policy, which is incorporated into these Terms by reference. We encourage you to read it carefully to understand how we collect, use, and protect your data.",
+        body: "Your use of the Service is governed by our Privacy Policy, which is incorporated into these Terms by reference. The Privacy Policy explains how we collect, use, and protect personal data — including candidate, recruiter, and employer data processed through the platform.",
+        privacyLink: true,
       },
       {
-        body: "By using Clavo AI, you consent to the data practices described in our Privacy Policy.",
-        privacyLink: true,
+        body: "Employers using Clavo AI remain responsible for ensuring that candidates have received appropriate notices and that any required consents have been obtained before candidate data is uploaded or processed. Clavo AI acts as a data processor on your behalf for candidate data — you remain the data controller.",
+      },
+    ],
+  },
+  {
+    id: "payments",
+    title: "7. Subscription & Pricing",
+    content: [
+      {
+        body: "Clavo AI is offered on a subscription basis. Current plan pricing is as follows:",
+        list: [
+          "Core — Founder pricing: $499/month (available to the first 7 qualifying companies)",
+          "Core — Standard pricing: $899/month",
+          "Scale — Founder pricing: $999/month (available to the first 7 qualifying companies)",
+          "Scale — Standard pricing: $1,499/month",
+        ],
+      },
+      {
+        body: "Founder pricing is locked for the duration specified at signup and is non-transferable. It is limited to the first 7 qualifying companies per tier. Clavo AI reserves the right to discontinue founder pricing for new sign-ups at any time without affecting existing founder subscribers.",
+      },
+      {
+        subtitle: "Billing",
+        body: "By subscribing, you authorise us to charge your designated payment method on a recurring basis in accordance with your chosen plan. Subscriptions automatically renew unless cancelled before the renewal date. All fees are quoted in USD unless otherwise stated. Applicable taxes may apply depending on your location.",
+      },
+      {
+        subtitle: "Refunds",
+        body: "We do not offer refunds for unused portions of a billing period, except where required by applicable law. If you believe you have been charged in error, please contact us within 14 days at billing@clavo-ai.com.",
+      },
+    ],
+  },
+  {
+    id: "availability",
+    title: "8. Service Availability & Early Access",
+    content: [
+      {
+        body: "We strive to keep Clavo AI available at all times, but we do not guarantee uninterrupted access. The Service may be temporarily unavailable due to scheduled maintenance, technical issues, or circumstances beyond our control.",
+      },
+      {
+        subtitle: "Early access and feature changes",
+        body: "Clavo AI is currently in an early access phase. During this period, features may change, be added, modified, or removed. Feature availability may vary across plans and regions. Clavo AI may improve, modify, suspend, or discontinue any feature at any time with reasonable notice where practicable.",
+      },
+      {
+        subtitle: "Uptime and SLA",
+        body: "No specific uptime guarantee or service level agreement (SLA) applies unless expressly agreed in a separate written agreement with Clavo AI.",
+      },
+    ],
+  },
+  {
+    id: "third-party-services",
+    title: "9. Third-Party Services",
+    content: [
+      {
+        body: "Clavo AI relies on third-party service providers to deliver the platform. These may include providers in the following categories:",
+        list: [
+          "Cloud hosting and database providers",
+          "AI model and inference providers",
+          "Email and communication providers",
+          "Calendar and demo booking tools",
+          "Analytics and monitoring services",
+          "Payment and billing providers",
+        ],
+      },
+      {
+        body: "The availability and terms of third-party services may vary and are outside our direct control. Clavo AI is not liable for any interruption, error, or change to a third-party service that affects the platform. We subject all providers to appropriate contractual data protection obligations where applicable.",
+      },
+    ],
+  },
+  {
+    id: "intellectual-property",
+    title: "10. Intellectual Property",
+    content: [
+      {
+        subtitle: "Clavo AI's property",
+        body: "The Clavo AI platform — including its software, designs, AI workflow logic, algorithms, branding, and content — is owned by Clavo AI and protected by applicable intellectual property laws. Nothing in these Terms transfers any Clavo AI intellectual property rights to you.",
+      },
+      {
+        subtitle: "Your data",
+        body: "You retain ownership of the data you upload to the platform, including job briefs, candidate data, and workspace content. By using the Service, you grant Clavo AI a limited licence to process, store, and use your data solely to provide and improve the Service.",
+      },
+      {
+        subtitle: "Feedback",
+        body: "If you provide feedback, suggestions, or ideas about the platform, you agree that Clavo AI may use this feedback to improve the Service without restriction or compensation to you.",
+      },
+    ],
+  },
+  {
+    id: "confidentiality",
+    title: "11. Confidentiality",
+    content: [
+      {
+        body: "Each party may receive confidential information from the other in connection with the Service — for example, product roadmap details, commercial terms, or proprietary business information. Each party agrees to protect the other's confidential information with at least the same level of care it applies to its own, and to use it only for the purposes of the business relationship.",
+      },
+      {
+        body: "This obligation does not apply to information that is or becomes publicly available through no breach of these Terms, was independently developed, or is required to be disclosed by law or valid legal process.",
+      },
+    ],
+  },
+  {
+    id: "liability",
+    title: "12. Limitation of Liability & Disclaimers",
+    content: [
+      {
+        body: "The Service is provided \"as-is\" and \"as-available,\" particularly during the early access period, unless a separate written agreement with Clavo AI specifies otherwise. We make no warranty that the Service will be error-free, uninterrupted, or suited to your specific requirements.",
+      },
+      {
+        body: "Clavo AI does not guarantee specific hiring outcomes, compliance outcomes, or that AI outputs will be accurate, complete, or suitable for any particular purpose.",
+      },
+      {
+        body: "To the fullest extent permitted by applicable law, Clavo AI and its directors, employees, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the Service.",
+      },
+      {
+        subtitle: "Cap on liability",
+        body: "Our total aggregate liability to you for any claims arising under these Terms shall not exceed the amount you paid to Clavo AI in the three (3) months preceding the event giving rise to the claim.",
       },
     ],
   },
   {
     id: "termination",
-    title: "8. Termination",
+    title: "13. Termination",
     content: [
       {
-        body: "You may cancel your account at any time by contacting us or through your account settings. Cancellation takes effect at the end of your current billing period.",
+        body: "You may stop using the Service at any time. To cancel your subscription, contact us at support@clavo-ai.com or use your account settings. Cancellation takes effect at the end of your current billing period.",
       },
       {
         subtitle: "Termination by Clavo AI",
         body: "We reserve the right to suspend or terminate your access to the Service, with or without notice, if we reasonably believe you have:",
         list: [
           "Violated any provision of these Terms",
+          "Failed to pay amounts due",
           "Engaged in fraudulent, abusive, or illegal activity",
-          "Posed a risk to the security or integrity of the platform or other users",
+          "Posed a security or legal risk to the platform or other users",
         ],
       },
       {
-        body: "Upon termination, your right to use the Service ceases immediately. Provisions of these Terms that by their nature should survive termination — including limitation of liability, data retention, and dispute resolution — will continue to apply.",
+        body: "Upon termination, your right to use the Service ceases immediately. Data deletion and retention following termination is handled in accordance with our Privacy Policy and applicable law. Provisions of these Terms that by their nature should survive termination — including intellectual property rights, limitation of liability, and confidentiality — will continue to apply.",
+      },
+    ],
+  },
+  {
+    id: "governing-law",
+    title: "14. Governing Law",
+    content: [
+      {
+        body: "These Terms and any disputes arising from them are governed by and construed in accordance with the laws of the jurisdiction in which Clavo AI is registered and operates. If you have questions about the applicable jurisdiction or dispute resolution process, please contact us at legal@clavo-ai.com.",
       },
     ],
   },
   {
     id: "changes",
-    title: "9. Changes to Terms",
+    title: "15. Changes to Terms",
     content: [
       {
         body: "We may update these Terms from time to time to reflect changes in our Service, applicable law, or business practices. When we make material changes, we will notify you by email or by posting a prominent notice within the platform at least 14 days before the changes take effect.",
@@ -158,14 +264,30 @@ const SECTIONS = [
   },
   {
     id: "contact",
-    title: "10. Contact Information",
+    title: "16. Contact Information",
     content: [
       {
-        body: "If you have any questions about these Terms or need to get in touch with our team, please contact us:",
+        body: "If you have any questions about these Terms or need to get in touch with our team, please use the appropriate contact below:",
+      },
+      {
         contact: {
-          name: "Clavo AI — Legal & Support",
-          email: "legal@clavoai.com",
-          note: "We aim to respond to all legal enquiries within 5 business days.",
+          name: "Legal enquiries",
+          email: "legal@clavo-ai.com",
+          note: "For questions about these Terms, data processing agreements, or compliance matters.",
+        },
+      },
+      {
+        contact: {
+          name: "Billing & subscriptions",
+          email: "billing@clavo-ai.com",
+          note: "For invoice queries, payment issues, or subscription changes.",
+        },
+      },
+      {
+        contact: {
+          name: "General support",
+          email: "support@clavo-ai.com",
+          note: "For platform support, account access, or general enquiries. We aim to respond within 5 business days.",
         },
       },
     ],

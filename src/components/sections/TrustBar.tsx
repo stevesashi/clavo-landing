@@ -2,18 +2,21 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-// ─── Design partner placeholder logos ────────────────────────────────────────
-// Styled as real brand marks — will swap for actual logos when available.
+// ─── GCC nationalization frameworks & government platforms ────────────────────
 
 const PARTNERS = [
-  { initials: "TH", name: "TalentHub GCC",       color: "#c084fc" },
-  { initials: "GR", name: "Gulf Recruit",         color: "#a78bfa" },
-  { initials: "KH", name: "Khaleeji Talent",      color: "#67e8f9" },
-  { initials: "NE", name: "Neon Staffing",        color: "#6ee7b7" },
-  { initials: "RH", name: "Riyadh HireGroup",     color: "#a855f7" },
-  { initials: "HF", name: "HireFlow",             color: "#f472b6" },
-  { initials: "MG", name: "Majid Group",          color: "#c084fc" },
-  { initials: "XP", name: "Expansion People Co.", color: "#a78bfa" },
+  { initials: "AE", name: "UAE Emiratisation",  color: "#c084fc" },
+  { initials: "SA", name: "Saudi Nitaqat",      color: "#a78bfa" },
+  { initials: "BH", name: "Bahrainization",     color: "#67e8f9" },
+  { initials: "QA", name: "Qatarization",       color: "#6ee7b7" },
+  { initials: "OM", name: "Omanisation",        color: "#a855f7" },
+  { initials: "KW", name: "Kuwaitization",      color: "#f472b6" },
+  { initials: "NF", name: "Nafis",              color: "#c084fc" },
+  { initials: "QW", name: "Qiwa",               color: "#a78bfa" },
+  { initials: "LM", name: "LMRA",               color: "#67e8f9" },
+  { initials: "KD", name: "Kawader",            color: "#6ee7b7" },
+  { initials: "PM", name: "PAM",                color: "#a855f7" },
+  { initials: "MH", name: "MOHRE",              color: "#f472b6" },
 ];
 
 // Duplicate for seamless infinite scroll
@@ -68,8 +71,8 @@ export default function TrustBar() {
           viewport={{ once: false, amount: 0.6 }}
           transition={{ type: "spring", stiffness: 220, damping: 26 }}
         >
-          Trusted by fast-scaling hiring teams across{" "}
-          <span className="text-white/50">GCC — startups, agencies, and growth-stage companies</span>
+          Coverage across{" "}
+          <span className="text-white/50">GCC nationalization frameworks &amp; compliance systems</span>
         </motion.p>
 
         {/* Marquee track */}
@@ -106,7 +109,7 @@ export default function TrustBar() {
         >
           <span className="h-px w-10 bg-white/10" aria-hidden="true" />
           <span className="text-xs text-white/22 italic">
-            Featuring Clavo AI Design Partners · <span className="text-purple-400/50 not-italic font-semibold">Early Access Now Open</span>
+            UAE · Saudi Arabia · Bahrain · Qatar · Oman · <span className="text-purple-400/50 not-italic font-semibold">Kuwait</span>
           </span>
           <span className="h-px w-10 bg-white/10" aria-hidden="true" />
         </motion.div>

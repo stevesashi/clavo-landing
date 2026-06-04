@@ -41,9 +41,11 @@ function CinematicWrap({ children }: { children: React.ReactNode }) {
 // ──────────────────────────────────────────────────────────────────────────────
 
 export const metadata = {
-  title: "Clavo AI — The Future of Behavioral Recruitment",
+  title: {
+    absolute: "Clavo AI | Hiring Intelligence Platform for GCC Teams",
+  },
   description:
-    "Clavo AI screens, interviews, and ranks candidates autonomously. Time-to-hire drops from 40 days to 15. Cost per hire falls from AED 15k to AED 4.2k.",
+    "Clavo AI helps hiring teams screen CVs, run AI interviews, generate 360 candidate reports, and make faster, smarter hiring decisions across GCC and Asia.",
 };
 
 export default function Home() {
@@ -53,23 +55,24 @@ export default function Home() {
       <ResponsiveHeroBanner
         logoUrl="/clavo-logo-transparent.png"
         navLinks={[
-          { label: "Pricing", href: "/pricing" },
-          { label: "Why Clavo", href: "/about" },
-          { label: "Contact", href: "/contact" },
-          { label: "Privacy", href: "/privacy" },
-          { label: "Terms", href: "/terms" },
+          { label: "Pricing",     href: "/pricing" },
+          { label: "Why Clavo",   href: "/about" },
+          { label: "Free Report", href: "https://compliance.clavo-ai.com", external: true },
+          { label: "Contact",     href: "/contact" },
+          { label: "Privacy",     href: "/privacy" },
+          { label: "Terms",       href: "/terms" },
         ]}
         ctaButtonText="Book Demo"
         ctaButtonHref="/book-demo"
         badgeLabel="New"
-        badgeText="The Only Platform With Built-In National Compliance"
+        badgeText="Multi-Country GCC Compliance Intelligence"
         title="#1 AI Hiring Intelligence"
         titleLine2="& Compliance Platform in GCC."
         description="Screen 500 CVs in 90 seconds. Conduct AI interviews 24/7. Track nationalization across 6 GCC countries. Map talent markets in real time. Smart notes for every interview. One platform. Zero penalty risk."
         primaryButtonText="Book Demo"
         primaryButtonHref="/book-demo"
-        secondaryButtonText="See How It Works"
-        secondaryButtonHref="#features"
+        secondaryButtonText="Claim Your Free National Compliance Report"
+        secondaryButtonHref="https://compliance.clavo-ai.com"
         partnersTitle="Trusted by innovative teams around the world"
         partners={[]}
       />
@@ -91,7 +94,7 @@ export default function Home() {
 
 
 
-      {/* ── Testimonials + Case Study + Social Proof ────────────────────── */}
+      {/* ── Early Access Program ─────────────────────────────────────────── */}
       <CinematicWrap><TestimonialsSection /></CinematicWrap>
 
       {/* ── Final CTA ───────────────────────────────────────────────────── */}

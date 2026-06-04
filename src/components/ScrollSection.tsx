@@ -144,14 +144,17 @@ export default function ScrollSection() {
               GCC NATIONALIZATION COMPLIANCE
             </p>
             <h2 className="text-4xl md:text-6xl font-bold text-white leading-tight">
-              The Only Recruitment Platform With<br/>
-              <span className="text-[#a78bfa]">Built-In National Compliance</span>
+              The Only AI Recruitment Co-Pilot Built for<br/>
+              <span className="text-[#a78bfa]">National Compliance</span>
             </h2>
+            <p className="mt-4 text-base md:text-lg text-white/50 font-medium">
+              Across UAE, Saudi Arabia, Bahrain, Qatar, Oman, and Kuwait
+            </p>
           </div>
         }
       >
         <div
-          className="w-full h-full rounded-2xl overflow-auto"
+          className="w-full h-full rounded-2xl overflow-hidden"
           style={{
             background: "rgba(8,6,20,0.98)",
             border: "1px solid rgba(255,255,255,0.06)",

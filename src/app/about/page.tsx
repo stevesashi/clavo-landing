@@ -301,22 +301,22 @@ function HeroSection() {
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl"
               style={{ fontWeight:800, color:"#fff", letterSpacing:"-0.02em", lineHeight:1.1, textShadow:"0 0 80px rgba(124,58,237,0.2)" }}
               initial={{ opacity:0, y:36 }} animate={{ opacity:1, y:0 }} transition={{ ...SPRING, delay:0.2 }}>
-              We Didn&apos;t Enter the Market.{" "}
+              Building the Hiring Intelligence Layer{" "}
               <span style={{ color: "#f0a500" }}>
-                We Created It.
+                for GCC Teams.
               </span>
             </motion.h1>
 
             <motion.p className="mx-auto mt-6 max-w-xl lg:mx-0"
               style={{ fontFamily:"var(--font-inter), Inter, sans-serif", fontSize:17, lineHeight:1.7, color:"rgba(255,255,255,0.55)", fontWeight:400 }}
               initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ ...SPRING, delay:0.35 }}>
-              Every other hiring tool was built for Silicon Valley. Clavo AI was built for Dubai, Riyadh, Doha, and the GCC — where compliance isn&apos;t optional, and hiring speed defines who wins.
+              Most global hiring platforms were not built around GCC compliance workflows. Clavo AI was built for Dubai, Riyadh, Doha, and the GCC — where nationalization requirements are real, and hiring speed matters.
             </motion.p>
 
             <motion.p className="mx-auto mt-4 max-w-lg lg:mx-0"
               style={{ fontFamily:"var(--font-inter), Inter, sans-serif", fontSize:17, lineHeight:1.7, color:"rgba(255,255,255,0.55)", fontWeight:400 }}
               initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.5 }}>
-              AI hiring intelligence + nationalization compliance. One platform. Zero competition.
+              AI screening, AI interviews, recruiter co-pilot workflows, and nationalization compliance. One platform.
             </motion.p>
 
             <motion.div className="mt-12 flex justify-center lg:justify-start"
@@ -409,7 +409,7 @@ function HeroSection() {
             </div>
 
             <div style={{ fontSize: 10, color: "rgba(255,255,255,0.4)", fontStyle: "italic", marginTop: 16, textAlign: "center" }}>
-              &ldquo;16,800 screening hours bypassed. 1,245 recruiter hours saved.&rdquo;
+              Built for GCC hiring teams who need to screen faster and stay compliant.
             </div>
 
             <div style={{
@@ -1104,7 +1104,7 @@ function MissionVisionSection() {
                   Make GCC hiring fast, fair, and fully compliant.
                 </h2>
                 <p style={{ fontFamily:"var(--font-inter), Inter, sans-serif", fontSize:17, lineHeight:1.7, color:"rgba(255,255,255,0.55)", fontWeight:400 }}>
-                  To eliminate inefficiency in hiring while solving the GCC&apos;s biggest challenge — keeping every recruiter ahead of nationalization deadlines, penalties, and audit cycles.
+                  To help GCC hiring teams move from manual recruitment workflows to intelligent, compliant, AI-assisted hiring — combining screening speed, candidate quality, and nationalization awareness in one platform.
                 </p>
               </GlassCard>
             </FadeIn>
@@ -1116,7 +1116,7 @@ function MissionVisionSection() {
                   The GCC&apos;s hiring intelligence layer.
                 </h2>
                 <p style={{ fontFamily:"var(--font-inter), Inter, sans-serif", fontSize:17, lineHeight:1.7, color:"rgba(255,255,255,0.55)", fontWeight:400 }}>
-                  Every recruiter in the region using one platform that thinks ahead, finds talent faster, and keeps companies penalty-free — turning compliance from a burden into a competitive edge.
+                  A platform that brings AI screening, AI interviews, reporting, and nationalization intelligence together — so GCC hiring teams can move faster, evaluate candidates better, and stay aligned with compliance requirements across UAE, Saudi Arabia, Bahrain, Qatar, Oman, and Kuwait.
                 </p>
               </GlassCard>
             </FadeIn>
@@ -1432,7 +1432,7 @@ function ImpactSection() {
             Real Impact{" "}
             <span className="bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent">on Hiring</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-md" style={{ fontFamily:"var(--font-inter), Inter, sans-serif", fontSize:17, lineHeight:1.7, color:"rgba(255,255,255,0.55)", fontWeight:400 }}>What recruiting teams experience when they switch to Clavo.</p>
+          <p className="mx-auto mt-4 max-w-md" style={{ fontFamily:"var(--font-inter), Inter, sans-serif", fontSize:17, lineHeight:1.7, color:"rgba(255,255,255,0.55)", fontWeight:400 }}>The outcomes Clavo AI is designed to deliver for GCC recruiting teams.</p>
         </FadeIn>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -1457,7 +1457,7 @@ function AIPositionSection() {
             Ready to hire smarter in the <span style={{ color: "#f0a500" }}>GCC?</span>
           </h2>
           <p style={{ fontSize: 17, color: "rgba(255,255,255,0.5)", lineHeight: 1.7, marginBottom: 40, maxWidth: 560, margin: "0 auto 40px" }}>
-            Join teams across Saudi Arabia, UAE, and the wider GCC already on the waitlist.
+            Clavo AI is now accepting founder companies across the GCC. Early access spots are limited.
           </p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <a
@@ -1474,7 +1474,7 @@ function AIPositionSection() {
               Book a Demo
             </a>
             <a
-              href="/book-demo"
+              href="/early-access"
               style={{
                 display: "inline-flex", alignItems: "center", gap: 8,
                 padding: "14px 32px", borderRadius: 12,
@@ -1540,7 +1540,7 @@ function CTASection() {
               </span>
             </h2>
             <p className="mx-auto mb-12 max-w-md" style={{ fontFamily:"var(--font-inter), Inter, sans-serif", fontSize:17, lineHeight:1.7, color:"rgba(255,255,255,0.55)", fontWeight:400 }}>
-              Join hiring teams across GCC already using Clavo to hire faster and smarter.
+              Clavo AI is currently onboarding founder companies across the GCC. Book a demo to see it in action.
             </p>
 
             <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">

@@ -176,7 +176,7 @@ export default function PricingPage() {
                 ["Active Roles",                  "5",          "10",           "Unlimited"      ],
                 ["Recruiter Seats",               "2",          "5",            "Custom"         ],
                 ["AI CV Screening",               "Unlimited",  "Unlimited",    "Unlimited"      ],
-                ["AI Video Interviews",           "—",          "2,500 min/mo", "Unlimited"      ],
+                ["AI Video Interviews",           "—",          "1,500 min/mo", "Unlimited"      ],
                 ["Candidate Reports",             "Basic",      "360° Advanced","360° Advanced"  ],
                 ["Nationalization Dashboard",     "1 Country",  "6 Countries",  "6 Countries"    ],
                 ["Penalty Calculator & ROI",      "✓",          "✓",            "✓"              ],

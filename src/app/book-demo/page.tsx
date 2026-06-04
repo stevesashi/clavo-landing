@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Brain, BarChart3, Zap, Flame, Star, Shield } from "lucide-react";
+import { ArrowRight, Brain, BarChart3, Zap, Flame, Shield } from "lucide-react";
 
 const CALENDLY_URL = "https://calendly.com/admin-clavo/30min";
 
@@ -168,11 +168,6 @@ const STATS = [
   { value: "3×",  unit: "",     label: "faster than traditional hiring" },
 ];
 
-const TESTIMONIALS = [
-  { quote: "We filled 3 senior roles in under 2 weeks. Never happened before.",         name: "Fatima Al-Mansoori",  role: "VP Talent · Series B Fintech, Dubai",       color: "#a78bfa" },
-  { quote: "The AI interview reports are better than what my team writes manually.",     name: "Ravi Krishnamurthy", role: "Head of HR · SaaS Scale-up, Singapore",     color: "#c084fc" },
-];
-
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function BookDemoPage() {
@@ -218,7 +213,7 @@ export default function BookDemoPage() {
                 <Flame size={13} className="shrink-0" style={{ color: "#f59e0b" }} aria-hidden="true" />
                 <p className="text-sm font-semibold" style={{ color: "#fbbf24" }}>
                   Limited Founder Offer — Lock in{" "}
-                  <span className="font-extrabold" style={{ color: "#fbbf24" }}>$1,199/month for life</span>
+                  <span className="font-extrabold" style={{ color: "#fbbf24" }}>$999/month (first 7 companies)</span>
                 </p>
               </div>
               <p className="pl-[21px] text-xs font-medium" style={{ color: "rgba(251,191,36,0.55)" }}>Scroll to see full details</p>
@@ -291,16 +286,9 @@ export default function BookDemoPage() {
           </div>
 
           {/* Trust line */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
-            {[
-              { icon: Shield, label: "No credit card required" },
-              { icon: Star,   label: "Trusted by teams across GCC" },
-            ].map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center gap-1.5">
-                <Icon size={11} className="text-white/35" aria-hidden="true" />
-                <span className="text-xs text-white/35">{label}</span>
-              </div>
-            ))}
+          <div className="mt-8 flex items-center justify-center gap-1.5">
+            <Shield size={11} className="text-white/35" aria-hidden="true" />
+            <span className="text-xs text-white/35">No credit card required</span>
           </div>
         </div>
       </section>
@@ -335,11 +323,11 @@ export default function BookDemoPage() {
               <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#fbbf24" }}>Limited Founder Offer — 7 Spots</span>
             </div>
             <h2 id="founder-offer-heading" className="mb-4 text-2xl font-extrabold text-white sm:text-3xl">
-              Lock In <span style={{ color: "#fbbf24" }}>$1,199/month</span> Forever
+              Founder Price: <span style={{ color: "#fbbf24" }}>$999/month</span>
             </h2>
             <p className="mx-auto max-w-md text-sm leading-relaxed text-white/60">
-              The first 7 companies to book a demo and sign up get lifetime access at{" "}
-              <span className="font-semibold" style={{ color: "#fbbf24" }}>$1,199/month</span> — instead of the standard $1,999/month. Price locks in permanently, even as we scale.
+              Founder pricing is limited to the first 7 companies. Book a demo and sign up to secure{" "}
+              <span className="font-semibold" style={{ color: "#fbbf24" }}>$999/month</span> — standard price is $1,499/month after founder allocation. Price locks in permanently, even as we scale.
             </p>
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/50">
               Full access to Clavo's end-to-end AI hiring system — screening, interviews, 360° reports, and National Compliance Hub included.
@@ -347,34 +335,10 @@ export default function BookDemoPage() {
             <p className="mt-3 text-xs text-white/35">No long-term contracts. Cancel anytime.</p>
             <p className="mt-3 text-xs text-white/28">Early partners also get priority support and first access to new features.</p>
             <div className="mt-6 flex items-center justify-center gap-3 text-xs">
-              <span className="line-through text-white/25">$1,999/mo standard</span>
+              <span className="line-through text-white/25">$1,499/mo standard</span>
               <span className="text-white/20">·</span>
-              <span className="font-semibold" style={{ color: "rgba(251,191,36,0.80)" }}>4 of 7 spots remaining</span>
+              <span className="font-semibold" style={{ color: "rgba(251,191,36,0.80)" }}>Limited to first 7 founder companies</span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SOCIAL PROOF ── */}
-      <section className="relative px-4 py-14" style={{ zIndex: 2 }} aria-labelledby="social-proof-heading">
-        <div className="mx-auto max-w-3xl">
-          <p id="social-proof-heading" className="mb-8 text-center text-xs font-semibold uppercase tracking-widest text-white/30">
-            What teams say after their demo
-          </p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {TESTIMONIALS.map(({ quote, name, role, color }) => (
-              <div key={name} className="rounded-2xl border border-white/[0.08] p-6"
-                style={{ background: "rgba(16,20,44,0.50)", backdropFilter: "blur(16px)" }}>
-                <div className="mb-1 flex gap-0.5" aria-label="5 stars">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={11} fill={color} color={color} aria-hidden="true" />
-                  ))}
-                </div>
-                <p className="mb-4 mt-3 text-sm leading-relaxed text-white/75">&ldquo;{quote}&rdquo;</p>
-                <p className="text-xs font-semibold text-white/65">{name}</p>
-                <p className="text-[11px] text-white/35">{role}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -401,7 +365,7 @@ export default function BookDemoPage() {
             <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
           <p className="mt-4 text-xs text-white/25">
-            No credit card &nbsp;·&nbsp; 4 of 7 founder spots left &nbsp;·&nbsp; Cancel anytime
+            No credit card &nbsp;·&nbsp; Founder pricing: first 7 companies only &nbsp;·&nbsp; Cancel anytime
           </p>
         </div>
       </section>

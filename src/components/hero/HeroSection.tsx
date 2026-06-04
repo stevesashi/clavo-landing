@@ -145,7 +145,7 @@ function GlowButton({ children, onClick }: GlowButtonProps) {
   return (
     <motion.button
       onClick={onClick}
-      aria-label="Get started with Clavo AI — The Future of Behavioral Recruitment"
+      aria-label="Get started with Clavo AI — Hiring Intelligence Platform for GCC Teams"
       className="group relative inline-flex cursor-pointer items-center gap-2.5 rounded-full px-8 py-4 text-base font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
       style={{
         background: "linear-gradient(135deg, #06b6d4 0%, #7c3aed 60%, #4f1d96 100%)",

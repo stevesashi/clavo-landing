@@ -92,8 +92,8 @@ export default function StickyCTA() {
 
             {/* Secondary ghost CTA — hidden on very small screens */}
             <motion.a
-              href="#features"
-              aria-label="See Clavo AI in action"
+              href="/early-access"
+              aria-label="Join Clavo AI early access"
               className="hidden sm:inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-white/10 px-3.5 py-2 text-sm font-medium text-white/55 transition-colors hover:border-white/20 hover:text-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/40"
               style={{ touchAction: "manipulation" }}
               whileHover={shouldReduce ? {} : { scale: 1.03 }}

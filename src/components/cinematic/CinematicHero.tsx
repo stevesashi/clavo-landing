@@ -168,17 +168,57 @@ function Scene1Hook() {
         <Mist />
         <TreeLine />
 
-        {/* Ambient glow orb — static */}
+        {/* Slowly rotating light sweep */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ zIndex: 1, transformOrigin: "50% 45%" }}
+          animate={shouldReduce ? {} : { rotate: [0, 360] }}
+          transition={shouldReduce ? {} : { duration: 55, ease: "linear", repeat: Infinity }}
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "conic-gradient(from 0deg at 50% 45%, transparent 0deg, rgba(255,165,40,0.028) 22deg, transparent 44deg)",
+            }}
+          />
+        </motion.div>
+
+        {/* Ambient glow orb — breathing pulse */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="rounded-full" style={{ width: 600, height: 600 }}>
+          <motion.div
+            className="rounded-full"
+            style={{ width: 600, height: 600 }}
+            animate={shouldReduce ? {} : { scale: [1, 1.18, 1], opacity: [0.75, 1, 0.75] }}
+            transition={shouldReduce ? {} : { duration: 7, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" }}
+          >
             <div
               className="h-full w-full rounded-full"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255,165,40,0.07) 0%, rgba(255,100,20,0.03) 45%, transparent 70%)",
+                  "radial-gradient(circle, rgba(255,165,40,0.08) 0%, rgba(255,100,20,0.035) 45%, transparent 70%)",
               }}
             />
-          </div>
+          </motion.div>
+        </div>
+
+        {/* Secondary violet pulse — offset phase for depth */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <motion.div
+            className="rounded-full"
+            style={{ width: 420, height: 420 }}
+            animate={shouldReduce ? {} : { scale: [1, 1.12, 1], opacity: [0.6, 1, 0.6] }}
+            transition={shouldReduce ? {} : { duration: 5, ease: "easeInOut", repeat: Infinity, repeatType: "mirror", delay: 2 }}
+          >
+            <div
+              className="h-full w-full rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(167,139,250,0.05) 0%, transparent 65%)",
+              }}
+            />
+          </motion.div>
         </div>
 
         {/* Two-column layout */}

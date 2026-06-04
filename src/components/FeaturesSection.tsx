@@ -28,7 +28,7 @@ const FEATURES = [
     stats: [
       { label: "CVs per minute", val: "500+" },
       { label: "Screening time", val: "90 sec" },
-      { label: "Bias eliminated", val: "100%" },
+      { label: "Bias-aware screening", val: "Built-in" },
     ],
     visual: (
       <div style={{ width: "100%", height: "100%" }}>
@@ -115,28 +115,30 @@ const FEATURES = [
     ),
   },
   {
-    id: "interviews",
-    label: "Automated Interviews",
-    color: "#ff3b8b",
+    id: "passport",
+    label: "Talent Passport",
+    color: "#6366f1",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        <rect x="2" y="3" width="20" height="18" rx="2" ry="2"/>
+        <circle cx="12" cy="10" r="3"/>
+        <path d="M7 21v-1a5 5 0 0 1 10 0v1"/>
       </svg>
     ),
-    tagline: "Interview every candidate. Hire the best.",
-    heading: "Automated Interviews",
+    tagline: "Know your candidate before the call.",
+    heading: "Talent Passport",
     description:
-      "Clavo conducts structured async video interviews — asking your questions, evaluating answers, and delivering a behavioural summary before you speak to a single candidate.",
+      "A richer candidate profile beyond the CV. Candidates share key hiring details and a short professional introduction, giving recruiters a faster view of readiness, communication, work status, and role alignment before the first interview.",
     bullets: [
-      "Custom question banks per role",
-      "Behavioural scoring (STAR framework)",
-      "Sentiment & confidence analysis",
-      "24/7 — candidates interview on their schedule",
+      "CV + essentials + intro video combined into one recruiter-ready dossier",
+      "Salary, notice period, visa/work status captured upfront",
+      "Short professional intro recorded by the candidate",
+      "Helps recruiters shortlist with more confidence before interviews",
     ],
     stats: [
-      { label: "Question banks", val: "50+" },
-      { label: "Score accuracy", val: "89%" },
-      { label: "Available", val: "24/7" },
+      { label: "Dossier sections", val: "6" },
+      { label: "Setup time", val: "< 5 min" },
+      { label: "Format", val: "Shareable" },
     ],
     visual: (
       <div style={{ width: "100%", height: "100%" }}>
@@ -154,79 +156,77 @@ const FEATURES = [
           <div style={{
             position: "absolute", top: -40, right: -40,
             width: 120, height: 120, borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(255,59,139,0.15), transparent 70%)",
+            background: "radial-gradient(circle, rgba(99,102,241,0.18), transparent 70%)",
             pointerEvents: "none",
           }}/>
 
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
             <div style={{ display: "flex", gap: 6 }}>
               <div style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.12)" }}/>
               <div style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.12)" }}/>
               <div style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.12)" }}/>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#ef4444", boxShadow: "0 0 6px #ef4444" }}/>
-              <div style={{
-                fontSize: 10, fontWeight: 700, letterSpacing: 1,
-                color: "#ef4444", background: "rgba(239,68,68,0.1)",
-                border: "1px solid rgba(239,68,68,0.2)",
-                padding: "3px 10px", borderRadius: 20,
-              }}>LIVE</div>
-            </div>
-          </div>
-
-          <div style={{
-            background: "rgba(0,0,0,0.6)",
-            border: "1px solid rgba(255,255,255,0.06)",
-            borderRadius: 12, padding: "28px 0",
-            marginBottom: 16, textAlign: "center",
-            position: "relative", overflow: "hidden",
-            backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(255,255,255,0.015) 20px, rgba(255,255,255,0.015) 21px), repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(255,255,255,0.015) 20px, rgba(255,255,255,0.015) 21px)",
-          }}>
             <div style={{
-              width: 56, height: 56, borderRadius: "50%", margin: "0 auto 12px",
-              background: "radial-gradient(circle at 40% 35%, #ff99cc, #cc0062)",
-              boxShadow: "0 0 30px rgba(255,59,139,0.6), 0 0 60px rgba(255,59,139,0.2)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 22,
-            }}>✦</div>
-            <div style={{ fontSize: 11, color: "#ff3b8b", fontWeight: 700 }}>Clavo AI Interviewer</div>
-            <div style={{ fontSize: 10, color: "rgba(255,255,255,0.35)", marginTop: 2 }}>Question 3 of 8 · 4:32 elapsed</div>
+              fontSize: 10, fontWeight: 700, letterSpacing: 1,
+              color: "#6366f1", background: "rgba(99,102,241,0.1)",
+              border: "1px solid rgba(99,102,241,0.25)",
+              padding: "3px 10px", borderRadius: 20,
+            }}>PASSPORT COMPLETE ✓</div>
           </div>
 
-          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2, color: "#ff3b8b", marginBottom: 10, textTransform: "uppercase" as const }}>
-            Current Question
-          </div>
-
-          <div style={{
-            background: "rgba(255,59,139,0.06)",
-            border: "1px solid rgba(255,59,139,0.15)",
-            borderRadius: 12, padding: "14px 16px",
-            fontSize: 13, lineHeight: 1.7,
-            color: "rgba(255,255,255,0.8)", fontStyle: "italic" as const,
-            marginBottom: 16,
-          }}>
-            "Describe a time you had to resolve a critical production incident under pressure. What was your process?"
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2, color: "#6366f1", marginBottom: 12, textTransform: "uppercase" as const }}>
+            Candidate Profile
           </div>
 
           {[
-            { trait: "Communication", score: 92 },
-            { trait: "Technical Depth", score: 88 },
-            { trait: "Confidence", score: 85 },
-          ].map((t, i) => (
-            <div key={i} style={{ marginBottom: 8 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                <span style={{ fontSize: 10, color: "rgba(255,255,255,0.5)" }}>{t.trait}</span>
-                <span style={{ fontSize: 10, fontWeight: 700, color: "#ff3b8b" }}>{t.score}</span>
+            { icon: "💰", label: "Salary Expectation", value: "AED 28,000 / mo" },
+            { icon: "📅", label: "Notice Period", value: "30 days" },
+            { icon: "🛂", label: "Visa Status", value: "Transferable" },
+            { icon: "🎯", label: "Role Alignment", value: "Strong Fit" },
+          ].map((f, i) => (
+            <div key={i} style={{
+              display: "flex", alignItems: "center", justifyContent: "space-between",
+              padding: "9px 12px", marginBottom: 7,
+              background: "rgba(255,255,255,0.04)",
+              border: "1px solid rgba(255,255,255,0.06)",
+              borderRadius: 10,
+            }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ fontSize: 13 }}>{f.icon}</span>
+                <span style={{ fontSize: 10, color: "rgba(255,255,255,0.38)" }}>{f.label}</span>
               </div>
-              <div style={{ height: 4, background: "rgba(255,255,255,0.06)", borderRadius: 4 }}>
-                <div style={{
-                  height: "100%", borderRadius: 4, width: `${t.score}%`,
-                  background: "linear-gradient(to right, #cc0062, #ff3b8b)",
-                }}/>
-              </div>
+              <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,0.85)" }}>{f.value}</span>
             </div>
           ))}
+
+          <div style={{
+            marginTop: 12,
+            display: "flex", alignItems: "center", justifyContent: "space-between",
+            padding: "12px 14px",
+            background: "rgba(99,102,241,0.07)",
+            border: "1px solid rgba(99,102,241,0.2)",
+            borderRadius: 10,
+          }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{
+                width: 32, height: 32, borderRadius: 8, flexShrink: 0,
+                background: "rgba(99,102,241,0.2)",
+                border: "1px solid rgba(99,102,241,0.35)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: 14,
+              }}>▶</div>
+              <div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,0.85)" }}>Intro Video</div>
+                <div style={{ fontSize: 10, color: "rgba(255,255,255,0.35)" }}>1:24 · Recorded by candidate</div>
+              </div>
+            </div>
+            <div style={{
+              fontSize: 9, fontWeight: 700, color: "#6366f1",
+              background: "rgba(99,102,241,0.12)",
+              border: "1px solid rgba(99,102,241,0.25)",
+              padding: "3px 9px", borderRadius: 20, letterSpacing: 0.5,
+            }}>COMPLETE</div>
+          </div>
         </div>
       </div>
     ),
@@ -366,7 +366,7 @@ const FEATURES = [
     ],
     stats: [
       { label: "Regulations tracked", val: "6+" },
-      { label: "GCC countries", val: "4" },
+      { label: "GCC countries", val: "6" },
       { label: "Report cycle", val: "Monthly" },
     ],
     visual: (
@@ -411,7 +411,9 @@ const FEATURES = [
             { flag: "🇦🇪", country: "UAE (Nafis)", target: "6.0%", current: "2.3%", status: "At Risk", color: "#ef4444" },
             { flag: "🇸🇦", country: "Saudi (Nitaqat)", target: "15%", current: "18.2%", status: "Compliant", color: "#4ade80" },
             { flag: "🇴🇲", country: "Oman (Omanisation)", target: "10%", current: "7.8%", status: "Warning", color: "#a78bfa" },
-            { flag: "🇶🇦", country: "Qatar", target: "—", current: "—", status: "Monitoring", color: "#00c2ff" },
+            { flag: "🇶🇦", country: "Qatar (Qatarization)", target: "—", current: "—", status: "Monitoring", color: "#00c2ff" },
+            { flag: "🇧🇭", country: "Bahrain (Bahrainization)", target: "—", current: "—", status: "Monitoring", color: "#00c2ff" },
+            { flag: "🇰🇼", country: "Kuwait (Kuwaitization)", target: "—", current: "—", status: "Monitoring", color: "#00c2ff" },
           ].map((r, i) => (
             <div key={i} style={{
               display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -453,27 +455,27 @@ const FEATURES = [
   },
   {
     id: "copilot",
-    label: "Recruiter Co-Pilot",
+    label: "Recruiter Co-Pilot & Smart Notes",
     color: "#bf5af2",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
       </svg>
     ),
-    tagline: "Your AI hiring partner, always on.",
-    heading: "Recruiter Co-Pilot",
+    tagline: "AI in your ear. Notes handled. You lead.",
+    heading: "Recruiter Co-Pilot & Smart Notes",
     description:
-      "Clavo doesn't just automate — it advises. Ask it why a candidate ranked high, how to improve your Nafis score, or what salary band the market is paying. It answers instantly.",
+      "Clavo supports recruiters during interviews with real-time guidance, structured notes, follow-up prompts, and decision-ready summaries — keeping the human interviewer in control while AI handles the intelligence layer.",
     bullets: [
-      "Natural language hiring queries",
-      "Proactive compliance alerts",
-      "Market salary benchmarking",
-      "Continuous learning from your decisions",
+      "Real-time interview guidance & follow-up prompts",
+      "Live transcript with 97% accuracy",
+      "Auto-generated structured summary & highlights",
+      "Decision-ready brief shared with the hiring team",
     ],
     stats: [
-      { label: "Response time", val: "< 2s" },
-      { label: "Languages", val: "AR + EN" },
-      { label: "Learning cycle", val: "Continuous" },
+      { label: "Transcript accuracy", val: "97%" },
+      { label: "Summary time", val: "< 10s" },
+      { label: "Hours saved / week", val: "6hrs" },
     ],
     visual: (
       <div style={{ width: "100%", height: "100%" }}>
@@ -550,28 +552,28 @@ const FEATURES = [
     ),
   },
   {
-    id: "notes",
-    label: "Smart Note Taking",
-    color: "#ff6b35",
+    id: "aivideo",
+    label: "AI Video Interviews",
+    color: "#ff3b8b",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
       </svg>
     ),
-    tagline: "Every word captured automatically.",
-    heading: "Smart Note Taking",
+    tagline: "Interview at scale. Zero compromise.",
+    heading: "AI Video Interviews",
     description:
-      "Clavo transcribes every interview in real time and generates structured summaries, key highlights, and recommended actions — so recruiters never miss a detail.",
+      "For high-volume or enterprise hiring, Clavo can run structured AI-led interviews, capture transcripts, score responses, and generate deeper 360° intelligence reports for shortlisted candidates.",
     bullets: [
-      "Real-time transcript with 97% accuracy",
-      "Auto-generated structured summary",
-      "Key highlights and action items surfaced",
-      "Saves 6+ hours of manual notes per week",
+      "Structured AI-led async video interviews",
+      "Full transcript capture & response scoring",
+      "STAR-framework behavioural evaluation",
+      "Deep 360° intelligence reports for shortlisted candidates",
     ],
     stats: [
-      { label: "Transcript accuracy", val: "97%" },
-      { label: "Summary time", val: "< 10s" },
-      { label: "Hours saved / week", val: "6hrs" },
+      { label: "Question banks", val: "50+" },
+      { label: "Score accuracy", val: "89%" },
+      { label: "Available", val: "24/7" },
     ],
     visual: (
       <div style={{ width: "100%", height: "100%" }}>
@@ -589,102 +591,79 @@ const FEATURES = [
           <div style={{
             position: "absolute", top: -40, right: -40,
             width: 120, height: 120, borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(255,107,53,0.15), transparent 70%)",
+            background: "radial-gradient(circle, rgba(255,59,139,0.15), transparent 70%)",
             pointerEvents: "none",
           }}/>
 
-          <div style={{
-            display: "flex", alignItems: "center",
-            justifyContent: "space-between", marginBottom: 16,
-          }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
             <div style={{ display: "flex", gap: 6 }}>
               <div style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.12)" }}/>
               <div style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.12)" }}/>
               <div style={{ width: 10, height: 10, borderRadius: "50%", background: "rgba(255,255,255,0.12)" }}/>
             </div>
-            <div style={{
-              fontSize: 10, fontWeight: 700, letterSpacing: 1,
-              color: "#ff6b35", background: "rgba(255,107,53,0.1)",
-              border: "1px solid rgba(255,107,53,0.2)",
-              padding: "3px 10px", borderRadius: 20,
-            }}>
-              Ready in 0:42
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#ef4444", boxShadow: "0 0 6px #ef4444" }}/>
+              <div style={{
+                fontSize: 10, fontWeight: 700, letterSpacing: 1,
+                color: "#ef4444", background: "rgba(239,68,68,0.1)",
+                border: "1px solid rgba(239,68,68,0.2)",
+                padding: "3px 10px", borderRadius: 20,
+              }}>LIVE</div>
             </div>
           </div>
 
           <div style={{
-            fontSize: 11, fontWeight: 800, letterSpacing: 2,
-            color: "#ff6b35", marginBottom: 12,
-            textTransform: "uppercase" as const,
-            display: "flex", alignItems: "center",
-            justifyContent: "space-between",
+            background: "rgba(0,0,0,0.6)",
+            border: "1px solid rgba(255,255,255,0.06)",
+            borderRadius: 12, padding: "28px 0",
+            marginBottom: 16, textAlign: "center" as const,
+            position: "relative", overflow: "hidden",
+            backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(255,255,255,0.015) 20px, rgba(255,255,255,0.015) 21px), repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(255,255,255,0.015) 20px, rgba(255,255,255,0.015) 21px)",
           }}>
-            <span>Auto-Summary</span>
+            <div style={{
+              width: 56, height: 56, borderRadius: "50%", margin: "0 auto 12px",
+              background: "radial-gradient(circle at 40% 35%, #ff99cc, #cc0062)",
+              boxShadow: "0 0 30px rgba(255,59,139,0.6), 0 0 60px rgba(255,59,139,0.2)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: 22,
+            }}>✦</div>
+            <div style={{ fontSize: 11, color: "#ff3b8b", fontWeight: 700 }}>Clavo AI Interviewer</div>
+            <div style={{ fontSize: 10, color: "rgba(255,255,255,0.35)", marginTop: 2 }}>Question 3 of 8 · 4:32 elapsed</div>
           </div>
 
-          <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
-            {["Transcript", "Highlights", "Actions"].map((tab, i) => (
-              <div key={tab} style={{
-                padding: "5px 14px", borderRadius: 20,
-                fontSize: 11, fontWeight: 600,
-                background: i === 1 ? "#ff6b35" : "rgba(255,255,255,0.06)",
-                color: i === 1 ? "#000" : "rgba(255,255,255,0.5)",
-                border: i === 1 ? "none" : "1px solid rgba(255,255,255,0.08)",
-                cursor: "pointer",
-              }}>
-                {tab}
-              </div>
-            ))}
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2, color: "#ff3b8b", marginBottom: 10, textTransform: "uppercase" as const }}>
+            Current Question
           </div>
 
           <div style={{
-            background: "rgba(255,255,255,0.04)",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: "rgba(255,59,139,0.06)",
+            border: "1px solid rgba(255,59,139,0.15)",
             borderRadius: 12, padding: "14px 16px",
-            fontSize: 13, lineHeight: 1.8,
-            color: "rgba(255,255,255,0.75)",
-            marginBottom: 16, fontStyle: "italic" as const,
+            fontSize: 13, lineHeight: 1.7,
+            color: "rgba(255,255,255,0.8)", fontStyle: "italic" as const,
+            marginBottom: 16,
           }}>
-            {"...demonstrated strong "}
-            <span style={{
-              color: "#f472b6", fontWeight: 700, fontStyle: "normal",
-              background: "rgba(244,114,182,0.12)",
-              padding: "1px 6px", borderRadius: 4,
-            }}>leadership</span>
-            {" in previous role, managed "}
-            <span style={{
-              color: "#f472b6", fontWeight: 700, fontStyle: "normal",
-              background: "rgba(244,114,182,0.12)",
-              padding: "1px 6px", borderRadius: 4,
-            }}>team of 12</span>
-            {" across "}
-            <span style={{
-              color: "#f472b6", fontWeight: 700, fontStyle: "normal",
-              background: "rgba(244,114,182,0.12)",
-              padding: "1px 6px", borderRadius: 4,
-            }}>3 regions</span>
-            {", delivered "}
-            <span style={{
-              color: "#f472b6", fontWeight: 700, fontStyle: "normal",
-              background: "rgba(244,114,182,0.12)",
-              padding: "1px 6px", borderRadius: 4,
-            }}>AED 2.3M</span>
-            {" project under budget..."}
+            "Describe a time you had to resolve a critical production incident under pressure. What was your process?"
           </div>
 
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" as const }}>
-            {["Leadership ✓", "Scale ✓", "Delivery ✓", "Budget ✓"].map(tag => (
-              <div key={tag} style={{
-                padding: "5px 14px", borderRadius: 20,
-                fontSize: 11, fontWeight: 600,
-                background: "rgba(244,114,182,0.08)",
-                border: "1px solid rgba(244,114,182,0.2)",
-                color: "#f472b6",
-              }}>
-                {tag}
+          {[
+            { trait: "Communication", score: 92 },
+            { trait: "Technical Depth", score: 88 },
+            { trait: "Confidence", score: 85 },
+          ].map((t, i) => (
+            <div key={i} style={{ marginBottom: 8 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
+                <span style={{ fontSize: 10, color: "rgba(255,255,255,0.5)" }}>{t.trait}</span>
+                <span style={{ fontSize: 10, fontWeight: 700, color: "#ff3b8b" }}>{t.score}</span>
               </div>
-            ))}
-          </div>
+              <div style={{ height: 4, background: "rgba(255,255,255,0.06)", borderRadius: 4 }}>
+                <div style={{
+                  height: "100%", borderRadius: 4, width: `${t.score}%`,
+                  background: "linear-gradient(to right, #cc0062, #ff3b8b)",
+                }}/>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     ),
@@ -889,7 +868,7 @@ export default function FeaturesSection() {
               lineHeight: 1.1, marginBottom: 16,
             }}>
               7 Pillars.{" "}
-              <span style={{ color: "#a78bfa" }}>Zero Competition.</span>
+              <span style={{ color: "#a78bfa" }}>Built for a Different Category.</span>
             </h2>
             <p style={{ fontSize: 18, color: "rgba(255,255,255,0.5)", maxWidth: 800, margin: "0 auto" }}>
               We didn't enter the market — we created it.

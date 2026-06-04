@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 
-const NAV_LINKS = [
-  { label: "Home",       href: "/"        },
-  { label: "Pricing",    href: "/pricing" },
-  { label: "Why Clavo",  href: "/about"   },
-  { label: "Contact",    href: "/contact" },
-  { label: "Privacy",    href: "/privacy" },
-  { label: "Terms",      href: "/terms"   },
+const NAV_LINKS: { label: string; href: string; external?: boolean }[] = [
+  { label: "Home",        href: "/"                                  },
+  { label: "Pricing",     href: "/pricing"                           },
+  { label: "Why Clavo",   href: "/about"                             },
+  { label: "Free Report", href: "https://compliance.clavo-ai.com", external: true },
+  { label: "Contact",     href: "/contact"                           },
+  { label: "Privacy",     href: "/privacy"                           },
+  { label: "Terms",       href: "/terms"                             },
 ];
 
 export default function Navbar() {
@@ -46,6 +47,7 @@ export default function Navbar() {
                 <a
                   key={index}
                   href={link.href}
+                  {...(link.external && { target: "_blank", rel: "noopener noreferrer" })}
                   className="px-3 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors"
                 >
                   {link.label}
@@ -133,6 +135,7 @@ export default function Navbar() {
             <a
               key={index}
               href={link.href}
+              {...(link.external && { target: "_blank", rel: "noopener noreferrer" })}
               className="px-3 py-2.5 text-sm font-medium text-white/80 hover:text-white transition-colors rounded-lg hover:bg-white/5"
               onClick={() => setMobileMenuOpen(false)}
             >

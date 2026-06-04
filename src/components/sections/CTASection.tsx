@@ -67,8 +67,8 @@ export default function CTASection() {
           Cut time-to-hire from 40 days to 15.
           <br />
           First 7 companies lock in{" "}
-          <span className="font-semibold text-purple-300/90">lifetime access at $1,199/mo</span>
-          {" "}— down from $1,999/mo.
+          <span className="font-semibold text-purple-300/90">founder access at $999/mo</span>
+          {" "}— down from $1,499/mo.
         </p>
 
         {/* CTA buttons */}
@@ -110,7 +110,7 @@ export default function CTASection() {
 
         {/* Helper text */}
         <p className="mt-5 text-xs text-white/22">
-          No credit card required &nbsp;·&nbsp; 4 of 7 founder spots remaining &nbsp;·&nbsp; Cancel anytime
+          No credit card required &nbsp;·&nbsp; Founder pricing: first 7 companies only &nbsp;·&nbsp; Cancel anytime
         </p>
 
       </div>

@@ -16,7 +16,7 @@ const CORE_HIGHLIGHTS = [
 const SCALE_HIGHLIGHTS = [
   "10 Active Roles · 5 Recruiter Seats",
   "Unlimited AI CV Screening",
-  "2,500 min/mo AI Video Interviews",
+  "1,500 min/mo AI Video Interviews",
   "360° Advanced Candidate Reports",
   "Nationalization Compliance (6 Countries)",
   "Penalty Calculator & ROI",
@@ -82,12 +82,12 @@ export default function ClavoPricingBlocks() {
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "#818cf8" }}>Core</span>
           </div>
 
-          <div className="text-3xl font-extrabold text-white">$599</div>
+          <div className="text-3xl font-extrabold text-white">$499</div>
           <div style={{ fontSize: 14, color: "rgba(255,255,255,0.35)", textDecoration: "line-through", marginTop: 4 }}>
-            $999/mo at launch
+            $899/mo standard price
           </div>
           <div style={{ fontSize: 12, color: "#818cf8", fontWeight: 600, marginTop: 4 }}>
-            Founder price locked forever
+            Founder price — first 7 companies only
           </div>
           <div className="mb-6 mt-2 text-[11px] text-white/35">/mo · Solo recruiters &amp; small teams</div>
 
@@ -143,13 +143,13 @@ export default function ClavoPricingBlocks() {
           </div>
 
           <div className="text-4xl font-black text-white" style={{ textShadow: "0 2px 16px rgba(0,0,0,0.22)" }}>
-            $1,199
+            $999
           </div>
           <div style={{ fontSize: 14, color: "rgba(255,255,255,0.35)", textDecoration: "line-through", marginTop: 4 }}>
-            $1,999/mo at launch
+            $1,499/mo standard price
           </div>
           <div style={{ fontSize: 12, color: "#f0a500", fontWeight: 600, marginTop: 4 }}>
-            Founder price locked forever
+            Founder price — first 7 companies only
           </div>
           <div className="mb-6 mt-2 text-[11px] text-white/60">/mo · Growing agencies &amp; hiring teams</div>
 

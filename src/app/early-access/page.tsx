@@ -21,7 +21,7 @@ const BENEFITS = [
     border: "rgba(192,132,252,0.20)",
     glow: "rgba(192,132,252,0.07)",
     title: "Founder pricing — locked forever",
-    sub: "Secure $1,199/month for life. This rate disappears the moment we go public.",
+    sub: "Secure $999/month as a founding company. Standard price is $1,499/month after the first 7 spots are filled.",
   },
   {
     icon: Headphones,
@@ -290,15 +290,15 @@ export default function EarlyAccessPage() {
           </div>
 
           <h2 className="mb-3 text-2xl font-extrabold text-white sm:text-3xl">
-            <span className="text-purple-300">$1,199/month</span>
-            {" "}— locked in forever.
+            Founder price:{" "}
+            <span className="text-purple-300">$999/month</span>
           </h2>
           <p className="mx-auto max-w-md text-base leading-relaxed text-white/45">
-            The first 7 companies to join receive lifetime access at $1,199/month instead of $1,999/month.
-            The price never increases — even as we scale and add features.
+            Founder pricing is limited to the first 7 companies. Standard price is $1,499/month after founder allocation.
+            The price locks in permanently — even as we scale and add features.
           </p>
           <p className="mt-4 text-sm font-semibold text-red-400/60">
-            4 of 7 spots remaining.
+            Limited to the first 7 founder companies.
           </p>
         </div>
         </div>{/* end narrow wrapper */}

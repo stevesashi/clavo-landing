@@ -262,7 +262,7 @@ export default function ContactPage() {
             <div className="flex items-center gap-3">
               <Globe2 size={15} className="shrink-0 text-white/20" aria-hidden="true" />
               <p className="text-sm text-white/28">
-                Serving fast-scaling teams across GCC &amp; Asia Pacific
+                Serving fast-scaling teams across GCC
               </p>
             </div>
           </div>

@@ -6,7 +6,6 @@ import {
   Clock, TrendingUp, TrendingDown, Users, AlertTriangle,
   ArrowRight, Building2, Activity, Zap, Target, Radio,
 } from "lucide-react";
-import AnimatedSection from "@/components/AnimatedSection";
 
 // ─── Count-up hook ────────────────────────────────────────────────────────────
 
@@ -44,7 +43,7 @@ const CARD =
 const CARD_BG: React.CSSProperties = {
   background: "rgba(10,8,20,0.80)",
   boxShadow: "0 0 20px rgba(139,92,246,0.04)",
-  transition: "all 0.3s ease",
+  transition: "box-shadow 0.3s ease",
 };
 
 // ─── Radial Gauge ─────────────────────────────────────────────────────────────
@@ -158,12 +157,12 @@ function LineChart() {
       >
         <defs>
           <linearGradient id="hGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#a78bfa" stopOpacity="0.01" />
+            <stop offset="0%" stopColor="#f0a500" stopOpacity="0.36" />
+            <stop offset="100%" stopColor="#f0a500" stopOpacity="0.01" />
           </linearGradient>
           <linearGradient id="cGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#818cf8" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#818cf8" stopOpacity="0.01" />
+            <stop offset="0%" stopColor="#6ee7b7" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="#6ee7b7" stopOpacity="0.01" />
           </linearGradient>
           <filter id="lineGlow">
             <feGaussianBlur stdDeviation="1.8" result="blur" />
@@ -202,19 +201,18 @@ function LineChart() {
         {/* Candidates line */}
         <motion.path
           d={CANDS_LINE}
-          fill="none" stroke="#818cf8" strokeWidth={1.5}
+          fill="none" stroke="#6ee7b7" strokeWidth={1.5}
           strokeLinecap="round" strokeLinejoin="round"
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: inView ? 1 : 0, opacity: inView ? 1 : 0 }}
           transition={{ duration: 1.8, delay: 0.6, ease: "easeInOut" }}
         />
 
-        {/* Hours line */}
+        {/* Hours line — filter removed from animated path to avoid per-frame repaint */}
         <motion.path
           d={HOURS_LINE}
-          fill="none" stroke="#a78bfa" strokeWidth={2.2}
+          fill="none" stroke="#f0a500" strokeWidth={2.2}
           strokeLinecap="round" strokeLinejoin="round"
-          filter="url(#lineGlow)"
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: inView ? 1 : 0, opacity: inView ? 1 : 0 }}
           transition={{ duration: 2.0, delay: 0.3, ease: "easeInOut" }}
@@ -222,11 +220,11 @@ function LineChart() {
 
         {/* Dots on hours line */}
         {HOURS_PTS.map(([x, y], i) => (
-          <motion.circle key={i} cx={x} cy={y} r={2.8} fill="#a78bfa"
+          <motion.circle key={i} cx={x} cy={y} r={2.8} fill="#f0a500"
             initial={{ scale: 0, opacity: 0 }}
             animate={inView ? { scale: 1, opacity: 1 } : {}}
             transition={{ delay: 0.3 + i * 0.17, type: "spring", stiffness: 400 }}
-            style={{ filter: "drop-shadow(0 0 3px rgba(167,139,250,0.8))" }}
+            style={{ filter: "drop-shadow(0 0 3px rgba(240,165,0,0.9))" }}
           />
         ))}
 
@@ -234,7 +232,7 @@ function LineChart() {
         {inView && (
           <circle
             cx={HOURS_PTS[9][0]} cy={HOURS_PTS[9][1]} r={5} fill="none"
-            stroke="#a78bfa" strokeWidth={1.2} strokeOpacity={0.5}
+            stroke="#f0a500" strokeWidth={1.2} strokeOpacity={0.5}
           />
         )}
       </svg>
@@ -243,11 +241,11 @@ function LineChart() {
       <div className="mt-2 flex items-center gap-5 px-1">
         <div className="flex items-center gap-1.5">
           <span className="block h-0.5 w-5 rounded"
-            style={{ background: "#a78bfa", boxShadow: "0 0 4px rgba(167,139,250,0.7)" }} />
+            style={{ background: "#f0a500", boxShadow: "0 0 4px rgba(240,165,0,0.7)" }} />
           <span className="text-[10px] text-white/38">Recruiter Hours</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="block h-0.5 w-5 rounded" style={{ background: "#818cf8" }} />
+          <span className="block h-0.5 w-5 rounded" style={{ background: "#6ee7b7" }} />
           <span className="text-[10px] text-white/38">Candidates Screened</span>
         </div>
       </div>
@@ -370,7 +368,7 @@ export default function ForensicIntelligenceSection() {
       speedX: (Math.random() - 0.5) * 0.3,
       opacity: Math.random() * 0.5 + 0.1,
       width: Math.random() * 1.5 + 0.5,
-      hue: Math.random() > 0.5 ? '167,139,250' : '192,132,252',
+      hue: Math.random() < 0.45 ? '240,165,0' : (Math.random() > 0.5 ? '167,139,250' : '192,132,252'),
     }));
 
     let animId: number;
@@ -483,15 +481,16 @@ export default function ForensicIntelligenceSection() {
       {/* Ambient glows */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/4 top-1/3 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.06) 0%, transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 65%)" }} />
         <div className="absolute right-1/4 bottom-1/3 h-[500px] w-[500px] translate-x-1/2 translate-y-1/2 rounded-full blur-3xl"
-          style={{ background: "radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle, rgba(240,165,0,0.06) 0%, transparent 65%)" }} />
+        <div className="absolute right-1/3 top-1/4 h-[360px] w-[360px] rounded-full blur-3xl"
+          style={{ background: "radial-gradient(circle, rgba(240,165,0,0.04) 0%, transparent 70%)" }} />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl space-y-6">
 
         {/* ── Header ─────────────────────────────────────────────────────── */}
-        <AnimatedSection>
         <motion.div
           className="mb-10 text-center"
           initial={{ opacity: 0, y: 24 }}
@@ -508,7 +507,7 @@ export default function ForensicIntelligenceSection() {
             style={{ lineHeight: 1.1, letterSpacing: "-0.02em", textShadow: "0 0 60px rgba(167,139,250,0.15)" }}
           >
             Forensic Hiring{" "}
-            <span className="bg-gradient-to-r from-purple-300 to-purple-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-purple-300 via-amber-200 to-amber-300 bg-clip-text text-transparent">
               Intelligence
             </span>
           </h2>
@@ -517,29 +516,31 @@ export default function ForensicIntelligenceSection() {
             hiring team sees live.
           </p>
         </motion.div>
-        </AnimatedSection>
 
         {/* ── ROW 1 — 4 metric cards ──────────────────────────────────────── */}
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
 
           {/* Hours Saved */}
-          <AnimatedSection delay={0.1}>
           <FadeCard delay={0} className="relative overflow-hidden rounded-2xl" style={{
             ...CARD_BG,
-            border: "1px solid rgba(255,255,255,0.08)",
+            border: "1px solid rgba(240,165,0,0.18)",
             padding: "24px 28px",
+            boxShadow: "0 0 28px rgba(240,165,0,0.08), 0 0 20px rgba(139,92,246,0.04)",
           }}>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px"
+              style={{ background: "linear-gradient(90deg,transparent,rgba(240,165,0,0.55) 50%,transparent)" }} />
             <div style={{
               fontSize: 11, fontWeight: 700, letterSpacing: 1.5,
               color: "rgba(255,255,255,0.35)",
               textTransform: "uppercase", marginBottom: 12,
               display: "flex", alignItems: "center", gap: 8,
             }}>
-              <Clock size={13} style={{ color: "rgba(167,139,250,0.7)" }} /> TOTAL HOURS SAVED
+              <Clock size={13} style={{ color: "rgba(240,165,0,0.8)" }} /> TOTAL HOURS SAVED
             </div>
             <div style={{
-              fontSize: 48, fontWeight: 900, color: "#a78bfa",
+              fontSize: 48, fontWeight: 900, color: "#f0a500",
               lineHeight: 1, letterSpacing: -2, marginBottom: 8,
+              textShadow: "0 0 24px rgba(240,165,0,0.4)",
             }}>
               1,245
             </div>
@@ -550,10 +551,8 @@ export default function ForensicIntelligenceSection() {
               Screenings fully automated
             </div>
           </FadeCard>
-          </AnimatedSection>
 
           {/* Avg Time to Fill */}
-          <AnimatedSection delay={0.2}>
           <FadeCard delay={0.08} className={CARD} style={CARD_BG}>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px"
               style={{ background: "linear-gradient(90deg,transparent,rgba(6,182,212,0.5) 50%,transparent)" }} />
@@ -574,26 +573,28 @@ export default function ForensicIntelligenceSection() {
               </div>
             </div>
           </FadeCard>
-          </AnimatedSection>
 
           {/* High-Match Rate */}
-          <AnimatedSection delay={0.3}>
           <FadeCard delay={0.16} className="relative overflow-hidden rounded-2xl" style={{
             ...CARD_BG,
-            border: "1px solid rgba(255,255,255,0.08)",
+            border: "1px solid rgba(110,231,183,0.15)",
             padding: "24px 28px",
+            boxShadow: "0 0 28px rgba(110,231,183,0.07), 0 0 20px rgba(139,92,246,0.04)",
           }}>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px"
+              style={{ background: "linear-gradient(90deg,transparent,rgba(110,231,183,0.5) 50%,transparent)" }} />
             <div style={{
               fontSize: 11, fontWeight: 700, letterSpacing: 1.5,
               color: "rgba(255,255,255,0.35)",
               textTransform: "uppercase", marginBottom: 12,
               display: "flex", alignItems: "center", gap: 8,
             }}>
-              <TrendingUp size={13} style={{ color: "rgba(167,139,250,0.7)" }} /> HIGH-MATCH RATE
+              <TrendingUp size={13} style={{ color: "rgba(110,231,183,0.8)" }} /> HIGH-MATCH RATE
             </div>
             <div style={{
-              fontSize: 48, fontWeight: 900, color: "#a78bfa",
+              fontSize: 48, fontWeight: 900, color: "#6ee7b7",
               lineHeight: 1, letterSpacing: -2, marginBottom: 8,
+              textShadow: "0 0 20px rgba(110,231,183,0.35)",
             }}>
               29%
             </div>
@@ -604,26 +605,28 @@ export default function ForensicIntelligenceSection() {
               Avg match score for top 5
             </div>
           </FadeCard>
-          </AnimatedSection>
 
           {/* Candidates Processed */}
-          <AnimatedSection delay={0.4}>
           <FadeCard delay={0.24} className="relative overflow-hidden rounded-2xl" style={{
             ...CARD_BG,
-            border: "1px solid rgba(255,255,255,0.08)",
+            border: "1px solid rgba(251,191,36,0.15)",
             padding: "24px 28px",
+            boxShadow: "0 0 28px rgba(251,191,36,0.07), 0 0 20px rgba(139,92,246,0.04)",
           }}>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px"
+              style={{ background: "linear-gradient(90deg,transparent,rgba(251,191,36,0.5) 50%,transparent)" }} />
             <div style={{
               fontSize: 11, fontWeight: 700, letterSpacing: 1.5,
               color: "rgba(255,255,255,0.35)",
               textTransform: "uppercase", marginBottom: 12,
               display: "flex", alignItems: "center", gap: 8,
             }}>
-              <Users size={13} style={{ color: "rgba(167,139,250,0.7)" }} /> CANDIDATES PROCESSED
+              <Users size={13} style={{ color: "rgba(251,191,36,0.8)" }} /> CANDIDATES PROCESSED
             </div>
             <div style={{
-              fontSize: 48, fontWeight: 900, color: "#a78bfa",
+              fontSize: 48, fontWeight: 900, color: "#fbbf24",
               lineHeight: 1, letterSpacing: -2, marginBottom: 8,
+              textShadow: "0 0 20px rgba(251,191,36,0.35)",
             }}>
               10K+
             </div>
@@ -634,14 +637,12 @@ export default function ForensicIntelligenceSection() {
               GCC pipelines
             </div>
           </FadeCard>
-          </AnimatedSection>
         </div>
 
         {/* ── ROW 2 — Line chart + Pipeline ───────────────────────────────── */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[3fr_2fr]">
 
           {/* Line chart */}
-          <AnimatedSection delay={0.2} direction="scale">
           <FadeCard delay={0.05} className={CARD} style={CARD_BG}>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px"
               style={{ background: "linear-gradient(90deg,transparent,rgba(147,51,234,0.45) 50%,transparent)" }} />
@@ -650,7 +651,7 @@ export default function ForensicIntelligenceSection() {
                 <p className="text-[10px] font-semibold uppercase tracking-widest text-white/30">
                   Pipeline Efficiency &amp; Cost Savings
                 </p>
-                <h3 className="text-sm font-bold text-white/80">Recruiter Hours Saved Trend</h3>
+                <p className="text-sm font-bold text-white/80">Recruiter Hours Saved Trend</p>
               </div>
               <span className="rounded-full border border-amber-400/20 bg-purple-400/08 px-2.5 py-1 text-[10px] font-semibold text-purple-400">
                 ↑ +730% / 10wk
@@ -658,17 +659,15 @@ export default function ForensicIntelligenceSection() {
             </div>
             <LineChart />
           </FadeCard>
-          </AnimatedSection>
 
           {/* Pipeline Health */}
-          <AnimatedSection delay={0.3} direction="right">
           <FadeCard delay={0.12} className={CARD} style={CARD_BG}>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px"
-              style={{ background: "linear-gradient(90deg,transparent,rgba(167,139,250,0.45) 50%,transparent)" }} />
+              style={{ background: "linear-gradient(90deg,transparent,rgba(240,165,0,0.5) 50%,transparent)" }} />
             <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-white/30">
               Portfolio Pipeline Health Status
             </p>
-            <h3 className="mb-5 text-sm font-bold text-white/80">Pipeline Efficiency</h3>
+            <p className="mb-5 text-sm font-bold text-white/80">Pipeline Efficiency</p>
 
             <div className="space-y-4">
               <PipelineBar
@@ -691,7 +690,7 @@ export default function ForensicIntelligenceSection() {
                 value="3 Roles Interviewing"
                 icon={<Users size={11} />}
                 pct={60}
-                color="linear-gradient(90deg, #a78bfa, #7c3aed)"
+                color="linear-gradient(90deg, #6ee7b7, #10b981)"
                 delay={0.34}
               />
             </div>
@@ -699,25 +698,23 @@ export default function ForensicIntelligenceSection() {
             {/* Mini stat row */}
             <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/[0.05] pt-4">
               {[
-                { v: "91%", l: "Fill Rate" },
-                { v: "4h",  l: "Screen Time" },
-                { v: "15d", l: "Avg TtH" },
-              ].map(({ v, l }) => (
+                { v: "91%", l: "Fill Rate",   c: "#f0a500" },
+                { v: "4h",  l: "Screen Time", c: "#6ee7b7" },
+                { v: "15d", l: "Avg TtH",     c: "#a78bfa" },
+              ].map(({ v, l, c }) => (
                 <div key={l} className="text-center">
-                  <p className="text-sm font-extrabold text-white/80">{v}</p>
+                  <p className="text-sm font-extrabold" style={{ color: c }}>{v}</p>
                   <p className="text-[9px] text-white/28">{l}</p>
                 </div>
               ))}
             </div>
           </FadeCard>
-          </AnimatedSection>
         </div>
 
         {/* ── ROW 3 — Bottlenecks + CEO Insight ───────────────────────────── */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
 
           {/* Bottleneck table */}
-          <AnimatedSection delay={0.2} direction="left">
           <FadeCard delay={0.05} className={CARD} style={CARD_BG}>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px"
               style={{ background: "linear-gradient(90deg,transparent,rgba(239,68,68,0.4) 50%,transparent)" }} />
@@ -727,7 +724,7 @@ export default function ForensicIntelligenceSection() {
                 Critical Bottleneck Flagging
               </p>
             </div>
-            <h3 className="mb-1 text-sm font-bold text-white/80">&apos;Critical Roles with Bottlenecks&apos;</h3>
+            <p className="mb-1 text-sm font-bold text-white/80">&apos;Critical Roles with Bottlenecks&apos;</p>
             <p className="mb-4 text-[10px] text-white/25 italic">[Live User Summary]</p>
 
             {/* Table header */}
@@ -755,10 +752,8 @@ export default function ForensicIntelligenceSection() {
                 severity="medium" />
             </div>
           </FadeCard>
-          </AnimatedSection>
 
           {/* CEO Strategic Action Summary */}
-          <AnimatedSection delay={0.3} direction="right">
           <FadeCard
             delay={0.14}
             className={`${CARD} group`}
@@ -766,7 +761,7 @@ export default function ForensicIntelligenceSection() {
           >
             {/* Top streak */}
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px rounded-t-2xl"
-              style={{ background: "linear-gradient(90deg,transparent,rgba(167,139,250,0.55) 50%,transparent)" }} />
+              style={{ background: "linear-gradient(90deg,transparent,rgba(240,165,0,0.55) 50%,transparent)" }} />
             {/* Ambient hover glow */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(167,139,250,0.08) 0%, transparent 65%)" }} />
@@ -784,7 +779,7 @@ export default function ForensicIntelligenceSection() {
                 </div>
               </div>
 
-              <h3 className="mb-3 text-sm font-bold text-white/85">CEO Strategic Action Summary</h3>
+              <p className="mb-3 text-sm font-bold text-white/85">CEO Strategic Action Summary</p>
 
               <p className="text-[13px] leading-relaxed text-white/62">
                 Talent scarcity detected for{" "}
@@ -805,14 +800,13 @@ export default function ForensicIntelligenceSection() {
                   "Prioritise high-intent passive candidates earlier",
                 ].map((action) => (
                   <div key={action} className="flex items-start gap-2">
-                    <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "rgba(167,139,250,0.6)" }} />
+                    <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "rgba(240,165,0,0.7)" }} />
                     <span className="text-[11px] text-white/50">{action}</span>
                   </div>
                 ))}
               </div>
             </div>
           </FadeCard>
-          </AnimatedSection>
         </div>
 
         {/* ── ROW 4 — Competitor Activity + Hiring Speed ──────────────────── */}
@@ -829,7 +823,7 @@ export default function ForensicIntelligenceSection() {
                   <p className="text-[10px] font-semibold uppercase tracking-widest text-white/30">
                     Market Intelligence
                   </p>
-                  <h3 className="text-sm font-bold text-white/80">Competitor Activity</h3>
+                  <p className="text-sm font-bold text-white/80">Competitor Activity</p>
                 </div>
               </div>
               <span className="flex items-center gap-1 rounded-full bg-red-500/10 px-2 py-0.5 text-[9px] font-bold text-red-400">
@@ -860,21 +854,21 @@ export default function ForensicIntelligenceSection() {
           {/* Hiring Speed vs Market */}
           <FadeCard delay={0.14} className={CARD} style={CARD_BG}>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px"
-              style={{ background: "linear-gradient(90deg,transparent,rgba(167,139,250,0.4) 50%,transparent)" }} />
+              style={{ background: "linear-gradient(90deg,transparent,rgba(110,231,183,0.45) 50%,transparent)" }} />
             <div className="mb-4 flex items-center gap-2">
-              <Activity size={13} style={{ color: "rgba(167,139,250,0.7)" }} />
+              <Activity size={13} style={{ color: "rgba(110,231,183,0.7)" }} />
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-widest text-white/30">
                   Benchmarking
                 </p>
-                <h3 className="text-sm font-bold text-white/80">Hiring Speed vs Market</h3>
+                <p className="text-sm font-bold text-white/80">Hiring Speed vs Market</p>
               </div>
             </div>
 
             <div className="space-y-5">
               {[
-                { label: "Time to Fill", clavo: "15 Days", industry: "40 Days", clavoW: 38, indW: 100, color: "#a78bfa" },
-                { label: "Screening Time", clavo: "4 Hrs", industry: "12 Hrs", clavoW: 33, indW: 100, color: "#a78bfa" },
+                { label: "Time to Fill", clavo: "15 Days", industry: "40 Days", clavoW: 38, indW: 100, color: "#f0a500" },
+                { label: "Screening Time", clavo: "4 Hrs", industry: "12 Hrs", clavoW: 33, indW: 100, color: "#6ee7b7" },
                 { label: "Offer Acceptance", clavo: "87%", industry: "72%", clavoW: 87, indW: 72, color: "#a78bfa" },
               ].map(({ label, clavo, industry, clavoW, indW, color }, idx) => (
                 <div key={label} className="space-y-1.5">
@@ -936,11 +930,11 @@ export default function ForensicIntelligenceSection() {
             aria-label="Book a Live Demo — see Clavo Intelligence live"
             className="group inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-xl px-6 py-3 text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-400"
             style={{
-              background: "linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)",
-              boxShadow: "0 0 24px rgba(139,92,246,0.40)",
+              background: "linear-gradient(135deg, #7c3aed 0%, #9333ea 55%, #b45309 100%)",
+              boxShadow: "0 0 24px rgba(139,92,246,0.35), 0 0 40px rgba(240,165,0,0.15)",
               touchAction: "manipulation",
             }}
-            whileHover={{ scale: 1.04, boxShadow: "0 0 36px rgba(139,92,246,0.65)" }}
+            whileHover={{ scale: 1.04, boxShadow: "0 0 32px rgba(139,92,246,0.55), 0 0 48px rgba(240,165,0,0.25)" }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 360, damping: 22 }}
           >

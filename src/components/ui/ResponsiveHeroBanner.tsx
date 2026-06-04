@@ -1,12 +1,13 @@
 ﻿"use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 
 interface NavLink {
     label: string;
     href: string;
     isActive?: boolean;
+    external?: boolean;
 }
 
 interface Partner {
@@ -46,19 +47,20 @@ const ResponsiveHeroBanner: React.FC<ResponsiveHeroBannerProps> = ({
     ctaButtonText = "Book Demo",
     ctaButtonHref = "/book-demo",
     badgeLabel = "New",
-    badgeText = "The Only Platform With Built-In National Compliance",
+    badgeText = "Multi-Country GCC Compliance Intelligence",
     title = "#1 AI Hiring Intelligence",
     titleLine2 = "& Compliance Platform in GCC.",
     description = "Screen 500 CVs in 90 seconds. Conduct AI interviews 24/7. Track nationalization across 6 GCC countries. Map talent markets in real time. Smart notes for every interview. One platform. Zero penalty risk.",
     primaryButtonText = "Book Demo",
     primaryButtonHref = "/book-demo",
-    secondaryButtonText = "See How It Works",
-    secondaryButtonHref = "#features",
+    secondaryButtonText = "Claim Your Free National Compliance Report",
+    secondaryButtonHref = "https://compliance.clavo-ai.com",
     partnersTitle = "Trusted by innovative teams around the world",
     partners = []
 }) => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const shouldReduce = useReducedMotion();
 
     // Floating dust particles
     useEffect(() => {
@@ -121,29 +123,50 @@ const ResponsiveHeroBanner: React.FC<ResponsiveHeroBannerProps> = ({
     }, []);
 
     return (
-        <section className="w-full min-h-screen overflow-hidden relative">
+        <section className="w-full min-h-screen overflow-hidden relative" style={{ backgroundColor: "#030608" }}>
             {/* CSS keyframes */}
             <style>{`
                 @keyframes kenBurns {
-                    0%   { transform: scale(1) translateX(0px); }
-                    50%  { transform: scale(1.08) translateX(-20px); }
-                    100% { transform: scale(1) translateX(0px); }
+                    0%   { transform: scale(1.02) translateX(0px)   translateY(0px); }
+                    33%  { transform: scale(1.08) translateX(-18px) translateY(-8px); }
+                    66%  { transform: scale(1.05) translateX(10px)  translateY(-4px); }
+                    100% { transform: scale(1.02) translateX(0px)   translateY(0px); }
                 }
                 @keyframes glowPulse {
-                    0%, 100% { opacity: 0.6; }
+                    0%, 100% { opacity: 0.55; }
                     50%      { opacity: 1; }
+                }
+                @keyframes lightDrift {
+                    0%   { transform: translate(-4%, -4%) rotate(0deg);  opacity: 0.55; }
+                    30%  { transform: translate(3%,  2%)  rotate(5deg);  opacity: 0.9; }
+                    65%  { transform: translate(-2%, 5%)  rotate(-4deg); opacity: 0.65; }
+                    100% { transform: translate(-4%, -4%) rotate(0deg);  opacity: 0.55; }
+                }
+                @keyframes heroFadeUp {
+                    from { opacity: 0; transform: translateY(16px); }
+                    to   { opacity: 1; transform: translateY(0); }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .hero-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
                 }
             `}</style>
 
-            {/* Background image — Ken Burns slow zoom */}
-            <img
-                src={backgroundImageUrl}
-                alt=""
-                className="w-full h-full object-cover absolute top-0 right-0 bottom-0 left-0"
-                style={{
-                    transformOrigin: "center center",
-                }}
-            />
+            {/* Background image — Ken Burns slow zoom. WebP served first; baseline JPEG fallback for legacy browsers. */}
+            <picture>
+                <source srcSet="/solar-bg2.webp" type="image/webp" />
+                <img
+                    src="/solar-bg2-opt.jpg"
+                    alt=""
+                    fetchPriority="high"
+                    loading="eager"
+                    decoding="auto"
+                    className="w-full h-full object-cover absolute top-0 right-0 bottom-0 left-0"
+                    style={{
+                        transformOrigin: "center center",
+                        animation: shouldReduce ? undefined : "kenBurns 26s ease-in-out infinite",
+                    }}
+                />
+            </picture>
 
             {/* Purple/lavender color tint overlay */}
             <div style={{
@@ -170,6 +193,19 @@ const ResponsiveHeroBanner: React.FC<ResponsiveHeroBannerProps> = ({
                 className="pointer-events-none absolute inset-0"
                 style={{
                     background: "radial-gradient(ellipse at 85% 20%, rgba(139,92,246,0.15) 0%, transparent 50%)",
+                    animation: shouldReduce ? undefined : "glowPulse 7s ease-in-out infinite",
+                }}
+            />
+
+            {/* Drifting light ray overlay */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                    zIndex: 3,
+                    background: "conic-gradient(from 0deg at 65% 35%, transparent 0deg, rgba(255,220,100,0.055) 22deg, transparent 44deg, transparent 315deg, rgba(255,200,80,0.035) 338deg, transparent 360deg)",
+                    transformOrigin: "65% 35%",
+                    animation: shouldReduce ? undefined : "lightDrift 20s ease-in-out infinite",
                 }}
             />
 
@@ -199,6 +235,7 @@ const ResponsiveHeroBanner: React.FC<ResponsiveHeroBannerProps> = ({
                                     <a
                                         key={index}
                                         href={link.href}
+                                        {...(link.external && { target: "_blank", rel: "noopener noreferrer" })}
                                         className={`px-3 py-2 text-sm font-medium hover:text-white transition-colors ${link.isActive ? 'text-white/90' : 'text-white/80'}`}
                                     >
                                         {link.label}
@@ -254,6 +291,7 @@ const ResponsiveHeroBanner: React.FC<ResponsiveHeroBannerProps> = ({
                             <a
                                 key={index}
                                 href={link.href}
+                                {...(link.external && { target: "_blank", rel: "noopener noreferrer" })}
                                 onClick={() => setMobileMenuOpen(false)}
                                 className="px-4 py-3 text-sm font-medium text-white/80 hover:text-white rounded-xl hover:bg-white/[0.06] transition-colors"
                             >
@@ -288,11 +326,9 @@ const ResponsiveHeroBanner: React.FC<ResponsiveHeroBannerProps> = ({
             <div className="z-10 relative">
                 <div className="sm:pt-28 md:pt-32 lg:pt-40 max-w-7xl mx-auto pt-28 px-6 pb-16">
                     <div className="mx-auto max-w-3xl text-center">
-                        <motion.div
-                            className="mb-6 inline-flex items-center gap-3 rounded-full bg-white/10 px-2.5 py-2 ring-1 ring-white/15 backdrop-blur"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 1.4 }}
+                        <div
+                            className="hero-fade mb-6 inline-flex items-center gap-3 rounded-full bg-white/10 px-2.5 py-2 ring-1 ring-white/15 backdrop-blur"
+                            style={{ animation: "heroFadeUp 0.45s ease-out both" }}
                         >
                             <span className="inline-flex items-center text-xs font-medium text-neutral-900 bg-white/90 rounded-full py-0.5 px-2">
                                 {badgeLabel}
@@ -300,42 +336,41 @@ const ResponsiveHeroBanner: React.FC<ResponsiveHeroBannerProps> = ({
                             <span className="text-sm font-medium text-white/90">
                                 {badgeText}
                             </span>
-                        </motion.div>
+                        </div>
 
-                        <h1 className="hero-title sm:text-5xl md:text-6xl lg:text-7xl text-4xl text-white" style={{ fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.1 }}>
-                            <motion.span
-                                style={{ display: "block" }}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: 1.6 }}
+                        <h1
+                            className="hero-title sm:text-5xl md:text-6xl lg:text-7xl text-4xl text-white"
+                            style={{
+                                fontWeight: 800,
+                                letterSpacing: "-0.02em",
+                                lineHeight: 1.1,
+                                textShadow: "0 1px 8px rgba(0,0,0,0.35), 0 0 20px rgba(0,0,0,0.20)",
+                            }}
+                        >
+                            <span
+                                className="hero-fade"
+                                style={{ display: "block", animation: "heroFadeUp 0.45s ease-out both 0.07s" }}
                             >
                                 {title}
-                            </motion.span>
-                            <motion.span
-                                className="text-[#a78bfa]"
-                                style={{ display: "block" }}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: 1.75 }}
+                            </span>
+                            <span
+                                className="hero-fade"
+                                style={{ display: "block", color: "#c4b5fd", animation: "heroFadeUp 0.45s ease-out both 0.14s" }}
                             >
                                 {titleLine2}
-                            </motion.span>
+                            </span>
                         </h1>
 
-                        <motion.p
-                            className="hero-desc sm:text-lg text-base text-white/80 max-w-2xl mt-6 mx-auto"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 1.9 }}
+                        <p
+                            className="hero-fade hero-desc sm:text-lg text-base text-white/80 max-w-2xl mt-6 mx-auto"
+                            style={{ animation: "heroFadeUp 0.45s ease-out both 0.2s" }}
                         >
                             {description}
-                        </motion.p>
+                        </p>
 
-                        <motion.div
-                            className="hero-buttons flex flex-col sm:flex-row sm:gap-4 mt-10 gap-3 items-center justify-center"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 2.1 }}
+                        <div
+                            className="hero-fade hero-buttons flex flex-col sm:flex-row sm:gap-4 mt-10 gap-3 items-center justify-center"
+                            style={{ animation: "heroFadeUp 0.45s ease-out both 0.26s" }}
                         >
                             <a
                                 href={primaryButtonHref}
@@ -348,6 +383,8 @@ const ResponsiveHeroBanner: React.FC<ResponsiveHeroBannerProps> = ({
                             </a>
                             <a
                                 href={secondaryButtonHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/15 px-6 py-3 text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 transition-colors"
                             >
                                 {secondaryButtonText}
@@ -355,7 +392,7 @@ const ResponsiveHeroBanner: React.FC<ResponsiveHeroBannerProps> = ({
                                     <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
                                 </svg>
                             </a>
-                        </motion.div>
+                        </div>
                     </div>
 
                     {partners.length > 0 && (
