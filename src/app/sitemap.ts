@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }[] = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" },
     { path: "/pricing", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/hiring-intelligence-platform", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/nationalization-compliance-tracker", priority: 0.8, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/early-access", priority: 0.8, changeFrequency: "weekly" },
     { path: "/book-demo", priority: 0.7, changeFrequency: "monthly" },
